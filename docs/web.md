@@ -1,0 +1,58 @@
+# Building it for the web
+
+Everything in the design already runs in a browser, in this repo, with plain HTML, CSS and JavaScript. There are no libraries, no video, no 3D and no canvas scene.
+
+## "How would we even do that?"
+
+| Effect | What it really is | Where |
+|---|---|---|
+| Camera pull-back | Flat layers moving and shrinking at different rates | `drawIntro` in `js/hero/hero.js` |
+| Floor tipping as you sink | One picture squashed to a line, then a second one opening | `drawDown` in `js/stats/stats.js` |
+| Down, then sideways | A tall page with a fixed scene. Scroll position is the timeline | `frame` in `js/page.js` |
+| Perspective in the station | A few lines redrawn as you move, and one stretched wall side | `draw` in `js/station/station.js` |
+| Cave closing in on phones | The outlines of the rock are bent to fit the width | `js/layout.js` |
+| Turning gears | One rotation per gear | `turnGears` in `js/stats/stats.js` |
+| Water, drips and sparks | CSS animations | `css/stats.css`, `css/station.css` |
+
+You can swap the hand-written parts for GSAP ScrollTrigger, Motion or similar. The approach stays the same: **scroll position in, layer positions out.**
+
+## Scrolling
+
+- The page scrolls natively. Nothing blocks or slows the wheel, so the scrollbar, keyboard and touch all work.
+- Every pose is worked out from the scroll position alone. Scrolling back up plays everything in reverse, and jumping to any point works.
+- For menu links, scroll to a position. The section lengths are the constants near the top of `js/page.js`.
+
+## What kept it fast
+
+These came from measuring, so try them before cutting any of the design.
+
+1. **Only move, scale and fade.** Avoid animating anything that makes the browser lay out the page again.
+2. **Never blur live while scrolling.** The blurred skyline was the biggest cost in the drop. It's now a picture that's already blurred.
+3. **Don't redraw detailed vectors at every zoom step.** During the intro each layer is drawn at a few sizes, and the browser scales in between.
+4. **Skip what can't be seen.** Station layers hidden behind the ground, off-screen strips and covered gears aren't drawn.
+5. **Crop layers to the screen.** Oversized layers used so much graphics memory that large windows stuttered.
+6. **Turn the gears 30 times a second.** Each step is under a pixel, so it looks the same.
+7. **Keep turning through a resize.** Move the gears, don't rebuild them, or they flicker.
+8. **Drop the least noticed motion first.** If frames keep running late, the big front gears pause, then the rest and the sparks. Everyone starts with full motion.
+
+**What has been tested:** the hero and stats scroll smoothly in Chrome and Safari on a laptop, with about one dropped frame in Chrome's intro. Zen, which is based on Firefox, lagged slightly. The station lagged in Safari, and its artwork is being simplified for that reason. Real phones haven't been tested. "Test speed" gives you numbers for any device.
+
+## Fitting the screen
+
+![Phone: title, sign, and two views of the cave](img/phone.webp)
+
+- **Same scene, narrower.** Text stays on the sign and numbers stay on the ground. There's no separate stacked layout.
+- **The walls close in.** As the window narrows the cave walls slide inwards, then the ledges shorten and zigzag around the waterfall.
+- **Plants give way to numbers.** A mushroom shrinks away when there's no room beside a stat.
+- **Gears stay put,** and the walls slide over them.
+- **Hero:** the sign gets narrower and its text rewraps, and the clock peeks over it.
+- **Menu bar:** it becomes the name, Apply and a menu button.
+- **Short windows:** the hero and stats lose space from the top first, so the ground stays in view.
+
+Drag the prototype's window narrower to watch it happen.
+
+## Accessibility
+
+- With reduced motion on, the page opens on the finished hero and the ambient motion stops.
+- The copy also exists as normal HTML in `index.html`, because the scene itself is a picture to a screen reader.
+- The real site also needs working links and buttons in the menu, sponsors, questions and team.
