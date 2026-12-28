@@ -1,0 +1,47 @@
+# Sponsors station
+
+![The station name, the sponsor boards, the train and the team escalator](img/station.webp)
+
+> The artwork here is being simplified: calmer bricks, much less grass, no highlights, and Titanium sponsors first. The layout and interactions below stay.
+
+**The idea:** you drop through one more floor into a TTC subway station called "Sponsors". The ads on the wall are the sponsors. Where the wall ends there's a train, and each window is a project.
+
+## What happens
+
+1. **Arriving.** You sink through dark soil and the ceiling, and land on the station name. Water drips from the pool above.
+2. **Turning sideways.** The visitor keeps scrolling down as normal, and the station moves sideways.
+3. **The sponsors.** One lightbox ad per tier, then a sign for becoming a sponsor.
+4. **The train.** The wall ends and you see the platform and the train behind it. Each window is a project.
+5. **Questions and contact.** Posters taped to the next wall, beside a phone booth.
+6. **The team.** They ride an escalator up and out, so the page ends by leaving the station.
+
+## Interactions
+
+- **Click a train window:** a screen lowers from the ceiling with that project. Clicking anywhere outside it, pressing Escape, or scrolling away puts it back.
+- **On the screen:** a link to the project's Devpost and arrows to the previous and next project (drawn, not working yet).
+- **Hover a teammate:** their name shows above the photo (planned, not in the prototype). It needs a tap and keyboard version too.
+
+## Keep
+
+- **The visitor never has to scroll sideways.** Normal scrolling drives it, with a mouse, trackpad, touch or keyboard.
+- **You see the station name first,** the moment you land.
+- **It looks like the TTC.** Cream wall, big blue lettering, green band, silver train. These colours are deliberately different from the cave.
+- **Perspective follows you.** Floor lines are straight in the middle of the screen and lean outwards at the sides. The end of the wall has thickness, and opens or folds as you pass it. Floor lines only show at the train.
+- **The drop follows the same eye-level rule as the stats floor.** You see the underside of the ceiling once it's above you.
+- **No light from above.** There's only soil and water up there.
+- **Bare dark vines hang closest to the viewer** and move slightly faster than the wall.
+- **Nothing at the bottom gets cut off** in a short window. The station shrinks to fit the height.
+- **Sponsor logos stay readable.** Boards are cream because most logos are dark. White logos get a dark plate.
+
+## How the prototype does it
+
+- The page is one tall, normal page. The scene is fixed in place, and the scroll position decides how far along the station you are.
+- The lean of the floor and the side of the wall are a few lines redrawn as you move. There is no 3D. The three comments at the top of `js/station/station.js` explain it.
+- The artwork is cut into strips. Strips away from the window are hidden, and they only start loading once you begin the drop into the stats.
+- The train windows are real buttons, so they work with a keyboard.
+
+## Do this differently in the real site
+
+The boards, posters, contact details and team are flattened into the pictures here, which was quicker for a prototype. Build them as **real HTML on top of a plain wall**, so sponsors and answers can be edited, links work, and screen readers can read them. Each one is a separate component [in Figma](https://www.figma.com/design/1oqMdWhAOGEV5mDF2Is2Kv/Landing?node-id=390-858).
+
+**Figma:** [the full strip](https://www.figma.com/design/1oqMdWhAOGEV5mDF2Is2Kv/Landing?node-id=393-863) · [the drop, animated](https://www.figma.com/design/1oqMdWhAOGEV5mDF2Is2Kv/Landing?node-id=420-15923) · [the ride, animated](https://www.figma.com/design/1oqMdWhAOGEV5mDF2Is2Kv/Landing?node-id=411-3251) · [how the perspective shifts](https://www.figma.com/design/1oqMdWhAOGEV5mDF2Is2Kv/Landing?node-id=402-17608) · [the original by our teammate](https://www.figma.com/design/1oqMdWhAOGEV5mDF2Is2Kv/Landing?node-id=195-14071)
