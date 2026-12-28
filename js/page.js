@@ -1,0 +1,93 @@
+/* ---------- page: intro plays by itself, then the scrollbar drives the drop ---------- */
+const DROP = 890, REST0 = 695; let REST = REST0;                     // Figma pixels: the transition, then the rest of the stats scene
+let lastRest = -1, turned = 0, scale = 1, introAt = 0;
+let was = LAY;
+const layAll = () => { heroLayout(); caveLayout(); sparkLayout(); sparks.forEach(el => {
+    if (!el.at) return; const x = LAY.L + (el.at[0] - was.L) * LAY.V / was.V, y = el.at[1];
+    el.at = SPOTS.reduce((a, b) => Math.hypot(b[0] - x, b[1] - y) < Math.hypot(a[0] - x, a[1] - y) ? b : a, SPOTS[0]); el.style.transform = `translate(${el.at[0]}px,${el.at[1]}px)`; }); was = LAY; REST = REST0 + LAY.D; mode = ''; lastRest = -1; };
+let touchW = 0;
+const fit = force => {
+  const w = document.documentElement.clientWidth || innerWidth, h = $('view').clientHeight; if (w === fit.w && h === fit.h && force !== true) return; fit.w = w; fit.h = h;
+  const past = scrollY / scale - DROP - REST;      // in the station, resizing keeps you at the same spot on the wall
+  scale = Math.max(w / 1440, h / 900);
+  const V = Math.max(396, Math.min(1440, w / scale));
+  if (force === true || Math.abs(V - LAY.V) > .5) { LAY = makeLayout(V > 1439 ? 1440 : V); layAll(); if (testing) return; }
+  // a short window (a browser bar or header above the page) cuts the top first, so the ground and the bottom row stay in view
+  const cut = Math.max(0, 900 - h / scale), top = Math.min(cut, 110) + Math.max(0, cut - 110) / 2;
+  stage.style.transform = `translate(${(w - 1440 * scale) / 2}px,${-top * scale}px) scale(${scale})`;
+  LAY.q = Math.min(1, h / 900 / scale); LAY.top = top;
+  const small = w < 1000, nav = $('nav'); if (nav.small !== small) { nav.small = small; nav.className = small ? 'isSmall' : ''; nav.innerHTML = small ? SMALL_NAV : WIDE_NAV; }
+  const n = Math.min(scale, w / 1140); nav.style.transform = small ? '' : `translate(${(w - 1440 * n) / 2}px,0) scale(${n})`;
+  $('track').style.height = (DROP + REST + STATION.length(LAY)) * scale + h + 'px'; slow.n = 0; slow.from = performance.now() + 1200;
+  if (past > 0) scrollTo(0, (DROP + REST + past) * scale);
+};
+// Motion level. Every device starts with everything moving. If the page keeps missing frames, the least noticed motion stops first
+let level = 0; const slow = {n: 0, sum: 0, bad: 0, last: 0, from: 0};
+const LEVELS = ['full motion', 'big front gears paused', 'gears and sparks paused'];
+const setLevel = n => { level = n; document.documentElement.dataset.level = n; };
+const judge = now => {
+  const gap = now - slow.last; slow.last = now; if (now < slow.from || gap > 250 || level > 1 || mode !== 'down') return;
+  slow.n++; slow.sum += gap; if (slow.n < 90) return;
+  slow.bad = slow.sum / slow.n > 23 ? slow.bad + 1 : 0; slow.n = slow.sum = 0;    // under about 43 frames a second
+  if (slow.bad > 1) { slow.bad = 0; setLevel(level + 1); }
+};
+const frame = now => {
+  if (testing) return;
+  if (relay) { relay = false; fit(); }
+  const y = Math.max(0, scrollY) / scale, t = (now - introAt) / 1000;
+  if (y < 1) STATION.draw(-1e4, LAY, still);
+  if (y < 1 && t < 2.6 && !still) { drawIntro(t); lastRest = -1; }
+  else if (y < 1) { if (mode !== 'intro' || lastRest !== y) { drawIntro(2.6); lastRest = y; } }
+  else {
+    const far = y - DROP - REST;                      // past the stats: the cave slides up and the station follows it
+    drawDown(.5 + 2.6 * unease(Math.min(1, y / DROP)), Math.min(Math.max(0, y - DROP), REST + STATION.DROP + 10));
+    if (y > DROP * .6) STATION.load();
+    STATION.draw(far, LAY, still);
+    if (!still && far < STATION.DROP && now - turned > 30) { turned = now; turnGears(now / 1000); }
+    judge(now);   // under 1px a step, so 30 times a second looks the same
+  }
+  meter(now); requestAnimationFrame(frame);
+};
+let ticks = [];
+const meter = now => {
+  ticks.push(now); while (ticks[0] < now - 1000) ticks.shift();
+  if (now - (meter.at || 0) < 400 || ticks.length < 3) return; meter.at = now;
+  let worst = 0; for (let i = 1; i < ticks.length; i++) worst = Math.max(worst, ticks[i] - ticks[i - 1]);
+  $('fps').textContent = `${ticks.length - 1} fps, slowest frame ${Math.round(worst)} ms, ${LEVELS[level]}`;
+};
+// speed report: plays each part once and says how smooth it was on this machine
+const wait = ms => new Promise(f => setTimeout(f, ms));
+const watch = async ms => { const g = []; let l = performance.now(), on = true; const f = n => { g.push(n - l); l = n; if (on) requestAnimationFrame(f); }; requestAnimationFrame(f); await wait(ms); on = false;
+  const a = g.slice(2), sum = a.reduce((x, y) => x + y, 0); return `${Math.round(1000 * a.length / sum)} fps, slowest frame ${Math.round(Math.max(...a))} ms`; };
+const gpu = () => { try { const g = document.createElement('canvas').getContext('webgl'), e = g.getExtension('WEBGL_debug_renderer_info'); return String(g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER)); } catch { return 'graphics acceleration looks off'; } };
+$('test').onclick = async () => {
+  $('test').disabled = true; $('report').hidden = false; $('report').textContent = 'Testing, about 14 seconds. Leave the page alone.';
+  $('replay').click(); const a = await watch(2600); await wait(300); $('play').click(); const b = await watch(2700);
+  const y0 = scrollY; const t0 = performance.now(), down = n => { const x = Math.min(1, (n - t0) / 2200); scrollTo(0, y0 + x * REST * scale); if (x < 1) requestAnimationFrame(down); }; requestAnimationFrame(down); const c = await watch(2300), d = await watch(1500);
+  STATION.load(); scrollTo(0, (DROP + REST + STATION.DROP + STATION.HOLD + 3700) * scale); await wait(500);
+  const y1 = scrollY, t1 = performance.now(), across = n => { const x = Math.min(1, (n - t1) / 3000); scrollTo(0, y1 + x * 3600 * scale); if (x < 1) requestAnimationFrame(across); }; requestAnimationFrame(across); const e = await watch(3000);
+  const ua = navigator.userAgent, br = /Firefox/.test(ua) ? 'Firefox' : /Claude|Electron/.test(ua) ? 'Claude app' : /Edg/.test(ua) ? 'Edge' : /Chrome/.test(ua) ? 'Chrome' : /Safari/.test(ua) ? 'Safari' : 'Other';
+  $('report').textContent = `Intro: ${a}\nDrop: ${b}\nStats, scrolling: ${c}\nStats, still: ${d}\nStation, scrolling: ${e}\nMotion: ${LEVELS[level]}\nWindow: ${innerWidth} x ${innerHeight} at ${+devicePixelRatio.toFixed(2)}x\nBrowser: ${br}\nGraphics: ${gpu()}`;
+  $('test').disabled = false;
+};
+let relay = false; addEventListener('resize', () => { relay = true; });      // at most one new layout per frame while dragging
+// the whole station at a steady pace, about 12 seconds. Scrolling or touching the page stops it
+let ride = 0; const stopRide = () => { ride = 0; };
+for (const e of ['wheel', 'touchstart', 'keydown']) addEventListener(e, stopRide, {passive: true});
+$('ride').onclick = () => {
+  const id = ride = performance.now(), from = DROP + REST, len = STATION.length(LAY); STATION.load();
+  const run = n => { if (ride !== id) return; const x = Math.max(0, Math.min(1, (n - id) / 13000)); scrollTo(0, (from + (x < .1 ? ease(EASE, x / .1) * STATION.DROP : STATION.DROP + (x - .1) / .9 * (len - STATION.DROP))) * scale); if (x < 1) requestAnimationFrame(run); };
+  requestAnimationFrame(run);
+};
+$('replay').onclick = () => { scrollTo(0, 0); introAt = performance.now(); };
+$('play').onclick = () => {                       // same length and curve as the Figma timeline
+  const t0 = performance.now(), run = n => { const x = Math.min(1, (n - t0) / 2600); scrollTo(0, ease(EASE, x) * DROP * scale); if (x < 1) requestAnimationFrame(run); };
+  requestAnimationFrame(run);
+};
+// for tests: freeze on an exact Figma time
+window.LAYOUT = {time: () => { const a = performance.now(); layAll(); return performance.now() - a; }, level: n => n === undefined ? level : setLevel(n), hold: () => { slow.from = Infinity; }, v: () => LAY.V};
+window.stationAt = far => { testing = true; STATION.load(); drawDown(3.1, REST + Math.min(Math.max(0, far), STATION.DROP + 10)); STATION.draw(far, LAY, true); };
+window.poseAt = (which, t, extra) => { testing = true; $('water').className = $('ripples').className = $('drops').className = $('sparks').className = ''; turnGears(0); which === 'intro' ? drawIntro(t) : drawDown(t, extra); };
+window.MOTION_TEST = {pose, INTRO, DOWN};
+STATION.start(stage); fit(true); turnGears(0); drawIntro(0);
+Promise.all(['600 20px "Inter Variable"', '400 16px "Inter Variable"'].map(f => document.fonts.load(f))).then(() => document.fonts.ready).then(() => { if (LAY.V < 1440) fit(true); introAt = performance.now(); requestAnimationFrame(frame); });
