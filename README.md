@@ -31,7 +31,7 @@ Shared code sits directly in `js/`: `page.js` (scrolling and resizing), `layout.
 
 **Settled:** the story, the order, the look and the motion of the hero and stats, on desktop and phone.
 
-**Still changing:** the sponsors station artwork is being simplified. Its layout and interactions are safe to build against, but expect new pictures.
+**Safe to build against, but may still get small art changes:** the sponsors station.
 
 **Placeholder content, please don't ship:**
 - All five "67 hackers" stats

@@ -2,15 +2,13 @@
 
 ![The station name, the sponsor boards, the train and the team escalator](img/station.webp)
 
-> The artwork here is being simplified: calmer bricks, much less grass, no highlights, and Titanium sponsors first. The layout and interactions below stay.
-
 **The idea:** you drop through one more floor into a TTC subway station called "Sponsors". The ads on the wall are the sponsors. Where the wall ends there's a train, and each window is a project.
 
 ## What happens
 
 1. **Arriving.** You sink through dark soil and the ceiling, and land on the station name. Water drips from the pool above.
 2. **Turning sideways.** The visitor keeps scrolling down as normal, and the station moves sideways.
-3. **The sponsors.** One lightbox ad per tier, then a sign for becoming a sponsor.
+3. **The sponsors.** One lightbox ad per tier, in order: Titanium, Gold, Silver, Bronze. A sign for becoming a sponsor hangs between them.
 4. **The train.** The wall ends and you see the platform and the train behind it. Each window is a project.
 5. **Questions and contact.** Posters taped to the next wall, beside a phone booth.
 6. **The team.** They ride an escalator up and out, so the page ends by leaving the station.
@@ -28,6 +26,7 @@
 - **It looks like the TTC.** Cream wall, big blue lettering, green band, silver train. These colours are deliberately different from the cave.
 - **Perspective follows you.** Floor lines are straight in the middle of the screen and lean outwards at the sides. The end of the wall has thickness, and opens or folds as you pass it. Floor lines only show at the train.
 - **The drop follows the same eye-level rule as the stats floor.** You see the underside of the ceiling once it's above you.
+- **Flat, matte and calm, like the stats.** A few well-chosen colours in layers. No outlines, shine or cracks on the bricks. Moss hangs from the very top, and grass is thin and sparse.
 - **No light from above.** There's only soil and water up there.
 - **Bare dark vines hang closest to the viewer** and move slightly faster than the wall.
 - **Nothing at the bottom gets cut off** in a short window. The station shrinks to fit the height.
@@ -36,8 +35,9 @@
 ## How the prototype does it
 
 - The page is one tall, normal page. The scene is fixed in place, and the scroll position decides how far along the station you are.
-- The lean of the floor and the side of the wall are a few lines redrawn as you move. There is no 3D. The three comments at the top of `js/station/station.js` explain it.
-- The artwork is cut into strips. Strips away from the window are hidden, and they only start loading once you begin the drop into the stats.
+- The floor is one flat drawing of tiles, laid down with a single CSS 3D transform. Slide it and the lines lean by themselves. The side of the wall is one drawing that stretches. The comments in `js/station/station.js` explain both.
+- The artwork is cut into strips. Each strip is its own layer that only slides, and it's only there while it's near the window. That is what keeps the ride light.
+- The strips only start loading once you begin the drop into the stats.
 - The train windows are real buttons, so they work with a keyboard.
 
 ## Do this differently in the real site

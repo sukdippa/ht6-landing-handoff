@@ -1,6 +1,6 @@
 # Building it for the web
 
-Everything in the design already runs in a browser, in this repo, with plain HTML, CSS and JavaScript. There are no libraries, no video, no 3D and no canvas scene.
+Everything in the design already runs in a browser, in this repo, with plain HTML, CSS and JavaScript. There are no libraries, no video, no 3D engine and no canvas scene.
 
 ## "How would we even do that?"
 
@@ -9,7 +9,7 @@ Everything in the design already runs in a browser, in this repo, with plain HTM
 | Camera pull-back | Flat layers moving and shrinking at different rates | `drawIntro` in `js/hero/hero.js` |
 | Floor tipping as you sink | One picture squashed to a line, then a second one opening | `drawDown` in `js/stats/stats.js` |
 | Down, then sideways | A tall page with a fixed scene. Scroll position is the timeline | `frame` in `js/page.js` |
-| Perspective in the station | A few lines redrawn as you move, and one stretched wall side | `draw` in `js/station/station.js` |
+| Perspective in the station | One flat floor drawing laid down with a CSS 3D transform, and one stretched wall side | `draw` in `js/station/station.js` |
 | Cave closing in on phones | The outlines of the rock are bent to fit the width | `js/layout.js` |
 | Turning gears | One rotation per gear | `turnGears` in `js/stats/stats.js` |
 | Water, drips and sparks | CSS animations | `css/stats.css`, `css/station.css` |
@@ -35,7 +35,7 @@ These came from measuring, so try them before cutting any of the design.
 7. **Keep turning through a resize.** Move the gears, don't rebuild them, or they flicker.
 8. **Drop the least noticed motion first.** If frames keep running late, the big front gears pause, then the rest and the sparks. Everyone starts with full motion.
 
-**What has been tested:** the hero and stats scroll smoothly in Chrome and Safari on a laptop, with about one dropped frame in Chrome's intro. Zen, which is based on Firefox, lagged slightly. The station lagged in Safari, and its artwork is being simplified for that reason. Real phones haven't been tested. "Test speed" gives you numbers for any device.
+**What has been tested:** the hero and stats scroll smoothly in Chrome and Safari on a laptop, with about one dropped frame in Chrome's intro. Zen, which is based on Firefox, lagged slightly. The station lagged in Safari, so its artwork was simplified and its pictures halved in size. It measures faster now, but it hasn't been rechecked in Safari itself. Real phones haven't been tested. "Test speed" gives you numbers for any device.
 
 ## Fitting the screen
 
