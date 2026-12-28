@@ -1,0 +1,24 @@
+#under{position:absolute;left:0;top:0;width:1440px;height:1585px;overflow:clip}
+#cave{position:absolute;left:0;top:-215px;width:1440px;height:1800px}
+.depth{position:absolute;inset:0}
+.gear{position:absolute;will-change:transform}
+#water i{position:absolute;border-radius:2px;background:#fff;opacity:.5}
+#water .fall{position:absolute;left:656px;width:82px;overflow:clip}
+#water.on i{animation:fall linear infinite;will-change:transform,opacity}
+@keyframes fall{0%{transform:translateY(calc(var(--d)*-1));opacity:0}25%,70%{opacity:.5}100%{transform:translateY(var(--d));opacity:0}}
+#gap{position:absolute;left:596px;top:215px;visibility:hidden}
+#behind{position:absolute;left:0;top:288px;width:1440px;height:1512px;overflow:clip}
+#deep{position:absolute;left:0;top:-288px;width:1440px;height:1800px}
+#holebox{position:absolute;left:596px;top:215px;width:210px;height:74px;overflow:clip}
+#holedark{left:-596px;top:-215px}
+#ripples i{position:absolute;height:3.4px;border-radius:50%;background:#a9d9cf;opacity:.5}
+#ripples.on i{animation:drift ease-in-out infinite;will-change:transform,opacity}
+@keyframes drift{0%,100%{transform:translateX(-16px) scaleX(.55);opacity:.12}50%{transform:translateX(16px) scaleX(1.15);opacity:.6}}
+#drops b{position:absolute;border-radius:50%;background:#dff0e2;opacity:0}
+#drops.on b{animation:pop cubic-bezier(.2,.7,.4,1) infinite;will-change:transform,opacity}
+@keyframes pop{0%{transform:scale(.2);opacity:0}15%{opacity:.95}60%{transform:translate(var(--x),var(--y)) scale(1);opacity:.9}72%,100%{transform:translate(var(--x),var(--y)) scale(1.7);opacity:0}}
+#sparks span{position:absolute;left:0;top:0}
+#sparks u{position:absolute;opacity:0;background:radial-gradient(closest-side,#fff6df,#fbe4c1e6 11%,#f9cf9566 34%,#f9cf9500)}
+#sparks.on u{animation:glow ease-in-out infinite;will-change:transform,opacity}
+@keyframes glow{0%{transform:translateY(16px) scale(.6);opacity:0}18%{opacity:1}42%{opacity:.75}62%{opacity:1}85%,100%{transform:translateY(-24px) scale(1);opacity:0}}
+@media(prefers-reduced-motion:reduce){.st-near.sway img{animation:none}#water.on i,#ripples.on i,#drops.on b,#sparks.on u{animation:none}}
