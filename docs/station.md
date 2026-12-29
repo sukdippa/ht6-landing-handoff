@@ -6,7 +6,7 @@
 
 ## What happens
 
-1. **Arriving.** You sink through solid dark ground, come out under its leafy edge, and land on the station name. Water drips from the pool above.
+1. **Arriving.** You sink through solid dark ground, come out under its mossy edge, hung with vines, and land on the station name. Water drips from the pool above.
 2. **Turning sideways.** The visitor keeps scrolling down as normal, and the station moves sideways.
 3. **The sponsors.** One lightbox ad per tier, close together and in order: Titanium, Gold, Silver, Bronze. "Become a sponsor" comes after them, on its own, above a bench.
 4. **The train.** The wall ends and you see the platform and the train behind it. Each window is a project.
@@ -34,10 +34,10 @@ These are being redesigned in Figma. Build around them for now, and don't copy h
 - **You see the station name first,** the moment you land.
 - **It looks like the TTC.** Cream wall, big blue lettering, green band, silver train. The wall turns slightly green near the roof and stays clean cream lower down. Keep that fade subtle, or the wall looks washed out.
 - **Perspective follows you.** Floor lines are straight in the middle of the screen and lean outwards at the sides. The end of the wall has thickness, and opens or folds as you pass it. Floor lines only show at the train.
-- **The roof is one mass of dark ground.** It's the darkest green on the page, with an uneven, leafy lower edge all the way along. It has no tiles and no underside, so it carries straight on from the bottom of the stats.
+- **The roof is one mass of dark ground.** It's the darkest green on the page, with an uneven, mossy lower edge and thin vines hanging from it. It has no tiles and no underside, so it carries straight on from the bottom of the stats.
 - **Flat, matte and calm, like the stats.** A few well-chosen colours in layers. No outlines, shine or cracks on the bricks.
-- **It reads as one scene, not placed assets.** Plants grow in a few chosen clumps and always out of rock, ground or the roof, so nothing floats. The dark areas balance the bright wall. The clumps are [components in Figma](https://www.figma.com/design/1oqMdWhAOGEV5mDF2Is2Kv/Landing?node-id=390-858), so reuse them.
-- **The station starts at an overgrown side wall.** It's one steep edge with no steps, thick with leaves, and mushrooms and grass grow sideways out of it.
+- **It reads as one scene, not placed assets.** Plants are sparse and always grow out of rock, ground or the roof, so nothing floats. The dark areas balance the bright wall. The moss, loose leaves, mushrooms and roof pieces are [components in Figma](https://www.figma.com/design/1oqMdWhAOGEV5mDF2Is2Kv/Landing?node-id=390-858), so reuse them.
+- **The station starts at an overgrown side wall.** It's one steep edge with no steps, covered in moss with only a few loose leaves. Mushrooms and grass grow sideways out of it.
 - **No light from above.** There's only soil and water up there.
 - **Bare dark vines hang closest to the viewer,** and move slightly faster than the wall. Their ends stay hidden in the roof.
 - **The phone booth is right at the front too.** It's large, and the bottom of the screen cuts it off, so you never see its foot.
