@@ -8,9 +8,9 @@ A working prototype of the landing page, plus the thinking behind each scene. Us
 
 One continuous trip through an overgrown Union Station. You never change pages, you travel.
 
-1. **[Hero](docs/hero.md):** you're looking out a window at Toronto. A ladybug takes off, and the camera pulls back to show you were inside the station all along.
+1. **[Hero](docs/hero.md):** you're looking out a window at Toronto. When you scroll, a ladybug takes off and the camera pulls back to show you were inside the station all along.
 2. **[Stats](docs/stats.md):** scrolling sinks you through the floor into a cave of old gears, with last year's numbers on the ledges.
-3. **[Sponsors station](docs/station.md):** you drop through another floor into a subway station and travel sideways past the sponsors, a train full of projects, the questions and the team.
+3. **[Sponsors station](docs/station.md):** you drop through another floor into a subway station and travel sideways past the sponsors, a train full of projects, the FAQ and the team.
 
 Then read **[Building it for the web](docs/web.md)**. It covers how each hard-looking effect works, what kept it fast, and how it fits phones.
 
@@ -33,10 +33,16 @@ Shared code sits directly in `js/`: `page.js` (scrolling and resizing), `layout.
 
 **Safe to build against, but may still get small art changes:** the sponsors station.
 
+**Not final, being redesigned in Figma:** don't copy how these look here.
+- The menu bar
+- The "Become a sponsor" button
+- The "Still have questions" contact poster, which becomes a form
+- Meet the team
+
 **Placeholder content, please don't ship:**
 - All five "67 hackers" stats
 - The menu links
-- The projects, the questions and answers, and the team photos and roles
+- The projects, the FAQ, and the team photos and roles
 
 **Not in the prototype yet:**
 - The phone menu doesn't open
