@@ -21,7 +21,7 @@ You can swap the hand-written parts for GSAP ScrollTrigger, Motion or similar. T
 
 - The page scrolls natively, so the wheel, scrollbar, keyboard and touch all work. The one exception is the intro's first play: scrolling is held until it ends, about two seconds. Don't hold it anywhere else.
 - Every pose is worked out from the scroll position alone. Scrolling back up plays everything in reverse, except that the ladybug stays gone. Jumping to any point works.
-- For menu links, scroll to a position. The section lengths are the constants near the top of `js/page.js`.
+- Menu links glide the scroll to a position, so you travel through the scenes on the way. `goTo` in `js/nav.js` does it. The section lengths are the constants near the top of `js/page.js`.
 
 ## What kept it fast
 
@@ -47,7 +47,7 @@ These came from measuring, so try them before cutting any of the design.
 - **Plants give way to numbers.** A mushroom shrinks away when there's no room beside a stat.
 - **Gears stay put,** and the walls slide over them.
 - **Hero:** the sign gets narrower and its text rewraps, and the clock peeks over it.
-- **Menu bar:** it becomes the name, Apply and a menu button.
+- **Menu:** it becomes the logo, Apply and a menu button that opens a full-screen list.
 - **Short windows:** the hero and stats lose space from the top first, so the ground stays in view.
 
 Drag the prototype's window narrower to watch it happen.
@@ -56,4 +56,4 @@ Drag the prototype's window narrower to watch it happen.
 
 - With reduced motion on, the intro doesn't play. The first frame swaps to the finished hero as you scroll, and the ambient motion stops.
 - The copy also exists as normal HTML in `index.html`, because the scene itself is a picture to a screen reader.
-- The real site also needs working links and buttons in the menu, sponsors, FAQ and team.
+- The menu, the sponsor button, the train windows and the question form are real, labelled HTML. The sponsor boards, FAQ and team still need to be.
