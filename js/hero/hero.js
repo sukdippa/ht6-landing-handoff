@@ -78,6 +78,7 @@ const drawIntro = t => {
   const F = INTRO['ladybug flight'], c = [F.box[2] / 2, F.box[3] / 2]; q = pose(F, t);
   m = matrix(q, ...c); m[4] += F.box[0]; m[5] += F.box[1];
   { const s = HERO.bug, X = LAY.lerp(1050, 815, LAY.T), Y = 712; m = [m[0] * s, m[1] * s, m[2] * s, m[3] * s, X + (m[4] - 1050) * s, Y + (m[5] - Y) * s]; }   // smaller and nearer the middle on a phone
+  if (flown) q.o = 0;
   put(layers.bug, m, q.o, q.b);
   if (q.o > 0) {
     const h = pose(INTRO['ladybug head-on'], t); put(layers.fly, matrix(h, ...c), h.o);

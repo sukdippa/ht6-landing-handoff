@@ -6,6 +6,7 @@ Everything in the design already runs in a browser, in this repo, with plain HTM
 
 | Effect | What it really is | Where |
 |---|---|---|
+| Intro that starts on the first scroll and rewinds | A clock drives it once, then the scroll position does | `playIntro` and `frame` in `js/page.js` |
 | Camera pull-back | Flat layers moving and shrinking at different rates | `drawIntro` in `js/hero/hero.js` |
 | Floor tipping as you sink | One picture squashed to a line, then a second one opening | `drawDown` in `js/stats/stats.js` |
 | Down, then sideways | A tall page with a fixed scene. Scroll position is the timeline | `frame` in `js/page.js` |
@@ -18,8 +19,8 @@ You can swap the hand-written parts for GSAP ScrollTrigger, Motion or similar. T
 
 ## Scrolling
 
-- The page scrolls natively. Nothing blocks or slows the wheel, so the scrollbar, keyboard and touch all work.
-- Every pose is worked out from the scroll position alone. Scrolling back up plays everything in reverse, and jumping to any point works.
+- The page scrolls natively, so the wheel, scrollbar, keyboard and touch all work. The one exception is the intro's first play: scrolling is held until it ends, about two seconds. Don't hold it anywhere else.
+- Every pose is worked out from the scroll position alone. Scrolling back up plays everything in reverse, except that the ladybug stays gone. Jumping to any point works.
 - For menu links, scroll to a position. The section lengths are the constants near the top of `js/page.js`.
 
 ## What kept it fast
@@ -53,6 +54,6 @@ Drag the prototype's window narrower to watch it happen.
 
 ## Accessibility
 
-- With reduced motion on, the page opens on the finished hero and the ambient motion stops.
+- With reduced motion on, the intro doesn't play. The first frame swaps to the finished hero as you scroll, and the ambient motion stops.
 - The copy also exists as normal HTML in `index.html`, because the scene itself is a picture to a screen reader.
-- The real site also needs working links and buttons in the menu, sponsors, questions and team.
+- The real site also needs working links and buttons in the menu, sponsors, FAQ and team.

@@ -24,7 +24,7 @@ const same = [1, 0, 0, 1, 0, 0];
 const mid = b => [b[0] + b[2] / 2, b[1] + b[3] / 2];
 const from = (track, t) => { const q = pose(track, t); return [matrix(q, ...mid(track.box)), q]; };
 
-let testing = false;
+let testing = false, flown = false;               // flown: the ladybug has left. It does not come back when you scroll up
 const ORDER = {
   intro: ['skyline', 'headline', 'wall', 'floor', 'pillars', 'puddle', 'rocks', 'rock', 'clock', 'nearL', 'nearR', 'vine', 'grass', 'bug', 'sign', 'stream', 'under'],
   down: ['softsky', 'headline', 'wall', 'pillars', 'floor', 'clock', 'rocks', 'rock', 'sign', 'puddle', 'stream', 'nearL', 'nearR', 'vine', 'grass', 'under', 'bug']};
