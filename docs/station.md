@@ -38,12 +38,24 @@
 - **Nothing else at the bottom gets cut off** in a short window. The station shrinks to fit the height.
 - **Sponsor logos stay readable.** Boards are cream because most logos are dark. White logos get a dark plate.
 
+## On a phone
+
+![Phone: the station name, a sponsor board, the project screen, the question form and the team sign](img/station-phone.webp)
+
+- **Same ride, shorter strip.** You still scroll down and move sideways past everything in the same order. It isn't restacked into a list.
+- **One sponsor board fills the screen at a time,** with the edge of the next one showing.
+- **The mossy side wall stays in view** at the start, with the station name fitted beside it.
+- **The project screen is taller and narrower,** so its text stays readable.
+- **From the "Become a sponsor" button on,** it's the desktop strip, with a smaller team sign.
+- **Resizing keeps your place.** What was in the middle of the screen stays there, even when the strips swap.
+
 ## How the prototype does it
 
 - The page is one tall, normal page. The scene is fixed in place, and the scroll position decides how far along the station you are.
 - The floor is one flat drawing of tiles, laid down with a single CSS 3D transform. Slide it and the lines lean by themselves. The side of the wall is one drawing that stretches. The comments in `js/station/station.js` explain both.
 - The artwork is cut into strips. Each strip is its own layer that only slides, and it's only there while it's near the window. That is what keeps the ride light.
 - The roof is five pictures that fit side by side in any order, mirrored or not. One string of letters in `js/station/station.js` sets the order.
+- There are two sets of positions, one wide and one for phones. Below a certain visible width the prototype switches sets. Most pictures are shared, and only the ones in use are loaded.
 - The strips only start loading once you begin the drop into the stats.
 - The train windows, the sponsor button and the form are real HTML on top of the pictures, so they work with a keyboard.
 
@@ -51,4 +63,4 @@
 
 The boards, FAQ posters, project screen and team are flattened into the pictures here, which was quicker for a prototype. Build them as **real HTML on top of a plain wall**, so sponsors and answers can be edited, links work, and screen readers can read them. Each one is a separate component [in Figma](https://www.figma.com/design/1oqMdWhAOGEV5mDF2Is2Kv/Landing?node-id=390-858).
 
-**Figma:** [the full strip](https://www.figma.com/design/1oqMdWhAOGEV5mDF2Is2Kv/Landing?node-id=393-863) · [the drop, animated](https://www.figma.com/design/1oqMdWhAOGEV5mDF2Is2Kv/Landing?node-id=420-15923) · [the ride, animated](https://www.figma.com/design/1oqMdWhAOGEV5mDF2Is2Kv/Landing?node-id=411-3251) · [how the perspective shifts](https://www.figma.com/design/1oqMdWhAOGEV5mDF2Is2Kv/Landing?node-id=402-17608) · [the original by our teammate](https://www.figma.com/design/1oqMdWhAOGEV5mDF2Is2Kv/Landing?node-id=195-14071)
+**Figma:** [the full strip](https://www.figma.com/design/1oqMdWhAOGEV5mDF2Is2Kv/Landing?node-id=393-863) · [the drop, animated](https://www.figma.com/design/1oqMdWhAOGEV5mDF2Is2Kv/Landing?node-id=420-15923) · [the ride, animated](https://www.figma.com/design/1oqMdWhAOGEV5mDF2Is2Kv/Landing?node-id=411-3251) · [how the perspective shifts](https://www.figma.com/design/1oqMdWhAOGEV5mDF2Is2Kv/Landing?node-id=402-17608) · [phone](https://www.figma.com/design/1oqMdWhAOGEV5mDF2Is2Kv/Landing?node-id=470-9403) · [the original by our teammate](https://www.figma.com/design/1oqMdWhAOGEV5mDF2Is2Kv/Landing?node-id=195-14071)

@@ -42,11 +42,12 @@ These came from measuring, so try them before cutting any of the design.
 
 ![Phone: title, sign, and two views of the cave](img/phone.webp)
 
-- **Same scene, narrower.** Text stays on the sign and numbers stay on the ground. There's no separate stacked layout.
+- **Same scene, narrower.** Text stays on the sign and numbers stay on the ground. Nothing gets restacked into a list.
 - **The walls close in.** As the window narrows the cave walls slide inwards, then the ledges shorten and zigzag around the waterfall.
 - **Plants give way to numbers.** A mushroom shrinks away when there's no room beside a stat.
 - **Gears stay put,** and the walls slide over them.
 - **Hero:** the sign gets narrower and its text rewraps, and the clock peeks over it.
+- **Station:** a shorter strip with smaller boards, one per screen. See [the station's phone layout](station.md#on-a-phone).
 - **Menu:** it becomes the logo, Apply and a menu button that opens a full-screen list.
 - **Short windows:** the hero and stats lose the same amount at the top and the bottom, so nothing looks shifted. The "Union Station" lettering sits low enough to stay clear of the menu.
 

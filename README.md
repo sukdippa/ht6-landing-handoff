@@ -35,6 +35,10 @@ Shared code sits directly in `js/`: `page.js` (scrolling and resizing), `nav.js`
 
 **Safe to build against, but may still get small art changes:** the sponsors station.
 
+**Not final:**
+- Meet the team will be redesigned, on desktop and phone
+- The station's phone layout is new and hasn't been reviewed yet
+
 **Placeholder content, please don't ship:**
 - All five "67 hackers" stats
 - The projects, the FAQ, and the team photos and roles
@@ -42,6 +46,5 @@ Shared code sits directly in `js/`: `page.js` (scrolling and resizing), `nav.js`
 **Not in the prototype yet:**
 - The question form doesn't send, "Become a sponsor" only opens an email, and "Apply" does nothing
 - "View on Devpost" and the arrows on the project screen are only drawn
-- A phone layout for the station, which uses the desktop strip for now
 - A layout for phones held sideways
 - Testing on real phones and in regular Firefox
