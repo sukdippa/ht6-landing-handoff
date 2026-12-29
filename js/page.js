@@ -17,7 +17,7 @@ const layAll = () => { heroLayout(); caveLayout(); sparkLayout(); sparks.forEach
 let touchW = 0;
 const fit = force => {
   const w = document.documentElement.clientWidth || innerWidth, h = $('view').clientHeight; if (w === fit.w && h === fit.h && force !== true) return; fit.w = w; fit.h = h;
-  const past = scrollY / scale - LEAD - DROP - REST;      // in the station, resizing keeps you at the same spot on the wall
+  const past = scrollY / scale - LEAD - DROP - REST, mark = past > 0 && STATION.mark(past, LAY);      // in the station, resizing keeps you at the same spot on the wall
   scale = Math.max(w / 1440, h / 900);
   const V = Math.max(396, Math.min(1440, w / scale));
   if (force === true || Math.abs(V - LAY.V) > .5) { LAY = makeLayout(V > 1439 ? 1440 : V); layAll(); if (testing) return; }
@@ -29,7 +29,7 @@ const fit = force => {
   nav.classList.toggle('isSmall', small); if (!small) openMenu(false);
   nav.style.width = w / n + 'px'; nav.style.transform = n === 1 ? '' : `scale(${n})`; nav.style.setProperty('--edge', Math.min(80, Math.max(32, w / n - 1160)) + 'px');
   $('track').style.height = (LEAD + DROP + REST + STATION.length(LAY)) * scale + h + 'px'; slow.n = 0; slow.from = performance.now() + 1200;
-  if (past > 0) scrollTo(0, (LEAD + DROP + REST + past) * scale);
+  if (mark) scrollTo(0, (LEAD + DROP + REST + STATION.find(mark, LAY)) * scale);
 };
 // Motion level. Every device starts with everything moving. If the page keeps missing frames, the least noticed motion stops first
 let level = 0; const slow = {n: 0, sum: 0, bad: 0, last: 0, from: 0};

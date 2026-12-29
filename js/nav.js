@@ -7,13 +7,11 @@ const links = [...nav.querySelectorAll('.links a')], menu = nav.querySelector('.
 const openMenu = on => { nav.classList.toggle('isOpen', on); menu.setAttribute('aria-expanded', on); };
 menu.onclick = () => openMenu(!nav.classList.contains('isOpen'));
 addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('isOpen')) { openMenu(false); menu.focus(); } });
-// EYES: which part of the station wall is in the middle of the window for each link, and STARTS: where the dot moves on
-const EYES = {Projects: 6050, FAQ: 9100, Team: 10560}, STARTS = {Projects: 5300, FAQ: 8450, Team: 10250};
-const spot = n => n === 'About' ? LEAD : n === 'Stats' ? LEAD + DROP : LEAD + DROP + REST + STATION.DROP + STATION.HOLD * .7 + (EYES[n] ? EYES[n] - 720 : 0);
+const spot = n => n === 'About' ? LEAD : n === 'Stats' ? LEAD + DROP : LEAD + DROP + REST + STATION.to(n, LAY);
 let here = -1;
 const markNav = y => {                              // y: Figma pixels past the intro
-  const far = y - DROP - REST, eye = far - STATION.DROP - STATION.HOLD + 720;
-  const n = y < DROP * .6 ? 0 : far < STATION.DROP * .6 ? 1 : eye < STARTS.Projects ? 2 : eye < STARTS.FAQ ? 3 : eye < Math.min(STARTS.Team, 11900 - LAY.V / 2) ? 4 : 5;
+  const far = y - DROP - REST;
+  const n = y < DROP * .6 ? 0 : far < STATION.DROP * .6 ? 1 : SECTIONS.indexOf(STATION.part(far, LAY));
   if (n !== here) { here = n; links.forEach((a, i) => i === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }
 };
 let trip = 0; for (const e of ['wheel', 'touchstart', 'keydown']) addEventListener(e, () => { trip = 0; }, {passive: true});
