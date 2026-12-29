@@ -27,7 +27,7 @@ window.STATION = (() => {
     const e = make('img', '', '', parent); e.alt = ''; e.decoding = 'async'; e.dataset.src = src; e.width = w; e.height = h;
     e.style.cssText = `left:${x}px;top:${y}px;display:none`; items.push({el: e, x, w, parent, on: false}); return e;
   };
-  const TOPS = {0: 0, 4: 42, 8: 55, 9: 28, 10: 776, 11: 586, 12: 655, 19: 0}, TALL = {0: 900, 1: 840, 2: 830, 3: 820, 4: 853, 5: 840, 6: 841, 7: 830, 8: 817, 9: 825, 10: 103, 11: 280, 12: 205, 13: 809, 14: 830, 15: 830, 16: 820, 17: 844, 18: 844, 19: 900};
+  const TOPS = {0: 0, 6: 42, 8: 55, 9: 28, 10: 776, 11: 586, 12: 655, 19: 0}, TALL = {0: 900, 1: 840, 2: 830, 3: 806, 4: 830, 5: 820, 6: 853, 7: 841, 8: 842, 9: 825, 10: 103, 11: 280, 12: 205, 13: 809, 14: 830, 15: 830, 16: 820, 17: 844, 18: 844, 19: 900};
   for (let i = 8; i < 14; i++) picture(back, `train${i}.webp`, i * 600, 0, 601, i < 12 ? 770 : i === 12 ? 774 : 773);
   make('div', 'st-dark', '', wall);                // the inside of the left wall, for wide windows
   for (let i = 0; i < 20; i++) picture(wall, `wall${i}.webp`, i * 600, TOPS[i] ?? 56, 601, TALL[i]);
@@ -84,12 +84,12 @@ window.STATION = (() => {
 
   /* ---------- nearest layer: bare vines, dark grass, the phone booth ---------- */
   // [picture, left, top, width, height, mirrored]
-  const NEAR = [...[[-120, 520], [3190, 494], [4900, 416, 1], [7180, 546, 1], [10790, 351]].map(([x, w, m]) => ['vinelong.webp', x, 52 - 10 * w / 520, w, w * 311 / 520, m]),
+  const NEAR = [...[[-120, 520], [3440, 494], [4900, 416, 1], [7180, 546, 1], [10790, 351]].map(([x, w, m]) => ['vinelong.webp', x, 52 - 10 * w / 520, w, w * 311 / 520, m]),
     ...[[1010, 496], [2472, 558, 1], [4250, 527], [5480, 620], [8250, 620], [9434, 496, 1]].map(([x, w, m]) => ['vineshort.webp', x, 52 - 10 * w / 620, w, w * 161 / 620, m]),
     ...[[-330, 0], [5010, 0, 1], [8740, 0]].map(([x, , m]) => ['tall.svg', x, 722, 300, 182, m]), ...[[2380, 0, 1], [7300, 0], [9960, 0, 1]].map(([x, , m]) => ['short.svg', x, 772, 240, 132, m])];
   const near = NEAR.map(([src, x, y, w, h, m]) => {
     const e = make('img', 'st-near', '', front); e.alt = ''; e.dataset.src = src; e.width = w; e.height = h; e.style.cssText = `top:${y}px;display:none`; return {el: e, x, w, m: m ? ' scaleX(-1)' : '', on: false}; });
-  { const e = make('img', 'st-near', '', nearest); e.alt = ''; e.dataset.src = 'booth.webp'; e.width = 360; e.height = 720; e.style.cssText = 'top:190px;display:none'; near.push({el: e, x: 8484, w: 360, m: '', on: false}); }
+  { const e = make('img', 'st-near', '', nearest); e.alt = ''; e.dataset.src = 'booth.webp'; e.width = 420; e.height = 690; e.style.cssText = 'top:210px;display:none'; near.push({el: e, x: 8466, w: 420, m: '', on: false}); }
   // the rest of the page is a picture, so only the station is left open to screen readers and the keyboard
   const start = stage => { stage.removeAttribute('aria-hidden'); for (const c of stage.children) c.setAttribute('aria-hidden', 'true'); stage.append(root); };
 

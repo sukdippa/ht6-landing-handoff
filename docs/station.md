@@ -1,6 +1,6 @@
 # Sponsors station
 
-![The station name, the sponsor boards, the train and the team escalator](img/station.webp)
+![The station name, the sponsor boards, the become a sponsor sign, the train, the FAQ beside the phone booth, and the team escalator](img/station.webp)
 
 **The idea:** you drop through one more floor into a TTC subway station called "Sponsors". The ads on the wall are the sponsors. Where the wall ends there's a train, and each window is a project.
 
@@ -8,9 +8,9 @@
 
 1. **Arriving.** You sink through solid dark ground, come out under its leafy edge, and land on the station name. Water drips from the pool above.
 2. **Turning sideways.** The visitor keeps scrolling down as normal, and the station moves sideways.
-3. **The sponsors.** One lightbox ad per tier, in order: Titanium, Gold, Silver, Bronze. A sign for becoming a sponsor hangs between them.
+3. **The sponsors.** One lightbox ad per tier, close together and in order: Titanium, Gold, Silver, Bronze. "Become a sponsor" comes after them, on its own, above a bench.
 4. **The train.** The wall ends and you see the platform and the train behind it. Each window is a project.
-5. **Questions and contact.** Posters taped to the next wall, beside a phone booth.
+5. **FAQ and contact.** Posters taped to the next wall, beside a phone booth. The section is called "FAQ", not "Questions".
 6. **The team.** They ride an escalator up and out, so the page ends by leaving the station.
 
 ## Interactions
@@ -18,6 +18,15 @@
 - **Click a train window:** a screen lowers from the ceiling with that project. Clicking anywhere outside it, pressing Escape, or scrolling away puts it back.
 - **On the screen:** a link to the project's Devpost and arrows to the previous and next project (drawn, not working yet).
 - **Hover a teammate:** their name shows above the photo (planned, not in the prototype). It needs a tap and keyboard version too.
+
+## Not final yet
+
+These are being redesigned in Figma. Build around them for now, and don't copy how they look here:
+
+- The "Become a sponsor" button
+- The "Still have questions" contact poster, which becomes a form
+- Meet the team
+- The menu bar
 
 ## Keep
 
@@ -28,9 +37,11 @@
 - **The roof is one mass of dark ground.** It's the darkest green on the page, with an uneven, leafy lower edge all the way along. It has no tiles and no underside, so it carries straight on from the bottom of the stats.
 - **Flat, matte and calm, like the stats.** A few well-chosen colours in layers. No outlines, shine or cracks on the bricks.
 - **It reads as one scene, not placed assets.** Plants grow in a few chosen clumps and always out of rock, ground or the roof, so nothing floats. The dark areas balance the bright wall. The clumps are [components in Figma](https://www.figma.com/design/1oqMdWhAOGEV5mDF2Is2Kv/Landing?node-id=390-858), so reuse them.
+- **The station starts at an overgrown side wall.** It's one steep edge with no steps, thick with leaves, and mushrooms and grass grow sideways out of it.
 - **No light from above.** There's only soil and water up there.
-- **Bare dark vines hang closest to the viewer** with the phone booth, and move slightly faster than the wall. The vines' ends stay hidden in the roof.
-- **Nothing at the bottom gets cut off** in a short window. The station shrinks to fit the height.
+- **Bare dark vines hang closest to the viewer,** and move slightly faster than the wall. Their ends stay hidden in the roof.
+- **The phone booth is right at the front too.** It's large, and the bottom of the screen cuts it off, so you never see its foot.
+- **Nothing else at the bottom gets cut off** in a short window. The station shrinks to fit the height.
 - **Sponsor logos stay readable.** Boards are cream because most logos are dark. White logos get a dark plate.
 
 ## How the prototype does it
