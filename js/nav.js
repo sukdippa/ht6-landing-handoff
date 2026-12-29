@@ -8,7 +8,7 @@ const openMenu = on => { nav.classList.toggle('isOpen', on); menu.setAttribute('
 menu.onclick = () => openMenu(!nav.classList.contains('isOpen'));
 addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('isOpen')) { openMenu(false); menu.focus(); } });
 // EYES: which part of the station wall is in the middle of the window for each link, and STARTS: where the dot moves on
-const EYES = {Projects: 6050, FAQ: 9280, Team: 10560}, STARTS = {Projects: 5300, FAQ: 8500, Team: 10250};
+const EYES = {Projects: 6050, FAQ: 9100, Team: 10560}, STARTS = {Projects: 5300, FAQ: 8450, Team: 10250};
 const spot = n => n === 'About' ? LEAD : n === 'Stats' ? LEAD + DROP : LEAD + DROP + REST + STATION.DROP + STATION.HOLD * .7 + (EYES[n] ? EYES[n] - 720 : 0);
 let here = -1;
 const markNav = y => {                              // y: Figma pixels past the intro

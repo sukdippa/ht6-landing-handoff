@@ -21,8 +21,8 @@ const fit = force => {
   scale = Math.max(w / 1440, h / 900);
   const V = Math.max(396, Math.min(1440, w / scale));
   if (force === true || Math.abs(V - LAY.V) > .5) { LAY = makeLayout(V > 1439 ? 1440 : V); layAll(); if (testing) return; }
-  // a short window (a browser bar or header above the page) cuts the top first, so the ground and the bottom row stay in view
-  const cut = Math.max(0, 900 - h / scale), top = Math.min(cut, 110) + Math.max(0, cut - 110) / 2;
+  // a short window (a browser bar or header above the page) loses the same at the top and the bottom, so nothing looks shifted
+  const cut = Math.max(0, 900 - h / scale), top = cut / 2;
   stage.style.transform = `translate(${(w - 1440 * scale) / 2}px,${-top * scale}px) scale(${scale})`;
   LAY.q = Math.min(1, h / 900 / scale); LAY.top = top;
   const small = w < 1000, n = small ? 1 : Math.max(.9, Math.min(1.6, w / 1440));
@@ -36,10 +36,13 @@ let level = 0; const slow = {n: 0, sum: 0, bad: 0, last: 0, from: 0};
 const LEVELS = ['full motion', 'big front gears paused', 'gears and sparks paused'];
 const setLevel = n => { level = n; document.documentElement.dataset.level = n; };
 const judge = now => {
-  const gap = now - slow.last; slow.last = now; if (now < slow.from || gap > 250 || level > 1 || mode !== 'down') return;
+  const gap = now - slow.last; slow.last = now; if (now < slow.from || gap > 250) return;
   slow.n++; slow.sum += gap; if (slow.n < 90) return;
-  slow.bad = slow.sum / slow.n > 23 ? slow.bad + 1 : 0; slow.n = slow.sum = 0;    // under about 43 frames a second
-  if (slow.bad > 1) { slow.bad = 0; setLevel(level + 1); }
+  const ms = slow.sum / slow.n; slow.n = slow.sum = 0;
+  slow.bad = ms > 23 ? slow.bad + 1 : 0;           // under about 43 frames a second
+  slow.good = ms < 19 ? (slow.good || 0) + 1 : 0;
+  if (slow.bad > 2 && level < 2) { slow.bad = 0; slow.need = Math.min(40, (slow.need || 2) * 2); setLevel(level + 1); }
+  else if (level && slow.good >= (slow.need || 2)) { slow.good = 0; setLevel(level - 1); }   // smooth again: bring the motion back, and wait longer each time it did not last
 };
 const frame = now => {
   if (testing) return;
@@ -47,7 +50,7 @@ const frame = now => {
   const at = Math.max(0, scrollY) / scale, y = at - LEAD;
   if (!started && at > 1) { if (still || at > LEAD * 1.5) skipIntro(); else playIntro(now); }   // a page that opens further down has no intro to play
   if (playing && (now - introAt) / 1000 >= INTRO_S) { skipIntro(); scrollTo(0, Math.ceil(LEAD * scale)); requestAnimationFrame(frame); return; }
-  markNav(y); if (y < 0) STATION.draw(-1e4, LAY, still);
+  judge(now); markNav(y); if (y < 0) STATION.draw(-1e4, LAY, still);
   if (playing) { drawIntro((now - introAt) / 1000); lastRest = -1; }
   else if (y < 0) { if (mode !== 'intro' || lastRest !== at) { drawIntro(still ? (at > LEAD / 2 ? 2.6 : 0) : back(at / LEAD)); lastRest = at; } }
   else {
@@ -56,7 +59,6 @@ const frame = now => {
     if (y > DROP * .6) STATION.load();
     STATION.draw(far, LAY, still);
     if (!still && far < STATION.DROP && now - turned > 30) { turned = now; turnGears(now / 1000); }
-    judge(now);   // under 1px a step, so 30 times a second looks the same
   }
   meter(now); requestAnimationFrame(frame);
 };
