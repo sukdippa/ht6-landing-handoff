@@ -34,7 +34,7 @@ These came from measuring, so try them before cutting any of the design.
 5. **Crop layers to the screen.** Oversized layers used so much graphics memory that large windows stuttered.
 6. **Turn the gears 30 times a second.** Each step is under a pixel, so it looks the same.
 7. **Keep turning through a resize.** Move the gears, don't rebuild them, or they flicker.
-8. **Drop the least noticed motion first.** If frames keep running late, the big front gears pause, then the rest and the sparks. Everyone starts with full motion.
+8. **Drop the least noticed motion first.** If frames keep running late, the big front gears pause, then the rest and the sparks. Everyone starts with full motion, and paused parts come back once the page runs smoothly again.
 
 **What has been tested:** the hero and stats scroll smoothly in Chrome and Safari on a laptop, with about one dropped frame in Chrome's intro. Zen, which is based on Firefox, lagged slightly. The station lagged in Safari, so its artwork was simplified and its pictures halved in size. It measures faster now, but it hasn't been rechecked in Safari itself. Real phones haven't been tested. "Test speed" gives you numbers for any device.
 
@@ -48,7 +48,7 @@ These came from measuring, so try them before cutting any of the design.
 - **Gears stay put,** and the walls slide over them.
 - **Hero:** the sign gets narrower and its text rewraps, and the clock peeks over it.
 - **Menu:** it becomes the logo, Apply and a menu button that opens a full-screen list.
-- **Short windows:** the hero and stats lose space from the top first, so the ground stays in view.
+- **Short windows:** the hero and stats lose the same amount at the top and the bottom, so nothing looks shifted. The "Union Station" lettering sits low enough to stay clear of the menu.
 
 Drag the prototype's window narrower to watch it happen.
 

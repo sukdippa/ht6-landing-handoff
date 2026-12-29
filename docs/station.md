@@ -1,6 +1,6 @@
 # Sponsors station
 
-![The station name, the sponsor boards, the Become a sponsor button, the train, the FAQ beside the phone booth, and the team escalator](img/station.webp)
+![The station name, the sponsor boards, the Become a sponsor button, the train, the FAQ and question form before the phone booth, and the team escalator](img/station.webp)
 
 **The idea:** you drop through one more floor into a TTC subway station called "Sponsors". The ads on the wall are the sponsors. Where the wall ends there's a train, and each window is a project.
 
@@ -10,12 +10,13 @@
 2. **Turning sideways.** The visitor keeps scrolling down as normal, and the station moves sideways.
 3. **The sponsors.** One lightbox ad per tier, close together and in order: Titanium, Gold, Silver, Bronze. "Become a sponsor" comes after them, on its own, above a bench.
 4. **The train.** The wall ends and you see the platform and the train behind it. Each window is a project.
-5. **FAQ and contact.** Answers on posters taped to the next wall, then a question form, beside a phone booth. The section is called "FAQ", not "Questions".
+5. **FAQ and contact.** Answers on posters taped to the next wall, then a question form, then a phone booth. The booth comes last as a small joke: still stuck, give us a call. The section is called "FAQ", not "Questions".
 6. **The team.** Under a hanging station sign, they ride an escalator up and out, so the page ends by leaving the station.
 
 ## Interactions
 
 - **Click a train window:** a screen lowers from the ceiling with that project. Clicking anywhere outside it, pressing Escape, or scrolling away puts it back.
+- **Click another window while the screen is out:** it fades away, then comes down again in front of you. It never jumps to the new spot.
 - **On the screen:** a link to the project's Devpost and arrows to the previous and next project (drawn, not working yet).
 - **Hover a train window:** it lightens with a soft fade. It never snaps.
 - **Ask a question:** see [Interface](ui.md) for the form, the buttons and the menu.

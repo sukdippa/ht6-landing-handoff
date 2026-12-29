@@ -21,12 +21,13 @@
 ## Question form
 
 - **It's a paper card with moss along the top,** hung beside the FAQ.
+- **Fields fade between states.** Selected and error outlines ease in, and nothing in the form shifts.
 - **Errors are specific and kind.** They say what's missing and how to fix it, right under the field, and clear as soon as you type. The first problem gets the cursor.
 - **The email address is always there** for people who'd rather write directly.
 
 ## Signs
 
-"Meet the team", "Design" and "Operations" are blue station signs with a lighter top edge and moss, like the About sign in the hero. They're signs, not buttons.
+"Meet the team", "Design" and "Operations" are blue station signs with a lighter top edge and moss, like the About sign in the hero. The project screen has the same moss, and its arrows have no outline. They're signs, not buttons.
 
 ## Type
 
