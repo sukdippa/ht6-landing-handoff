@@ -23,7 +23,9 @@
 .st-window[aria-expanded=true]::after{opacity:.2}
 .st-window:focus-visible{outline:4px solid #f9cf95;outline-offset:3px}
 .st-screen{position:absolute;top:16px;width:800px;height:516px;transform:translateY(-560px);transform-origin:0 0;transition:transform .7s cubic-bezier(.3,0,.2,1),visibility 0s .7s;visibility:hidden;pointer-events:auto;--k:1}
-.st-screen.isDown{transform:scale(var(--k));transition:transform .7s cubic-bezier(.3,0,.2,1);visibility:inherit}
+.st-screen.isDown{transform:scale(var(--k));transition:transform .7s cubic-bezier(.3,0,.2,1),opacity .25s;visibility:inherit}
+.st-screen.isGone{opacity:0}
+.st-screen.isReset{transition:none}
 .st-drips i,.st-drips b{position:absolute;border-radius:50%;background:#a9d9cf;opacity:0}
 .st-drips i{top:84px}.st-drips b{top:874px}
 .st-drips.on i{animation:drip linear infinite;will-change:transform}

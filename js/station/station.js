@@ -42,10 +42,17 @@ window.STATION = (() => {
   });
   let open = -1, eyeNow = 720, wideNow = 1440;
   const screen = make('div', 'st-screen', '<img alt="" width="800" height="516" data-src="screen.webp">', wall);
+  let swap = 0;
+  const hang = () => {                             // in the middle of what you see right now
+    const k = Math.min(1, wideNow * .94 / 800); screen.style.left = eyeNow - 400 * k + 'px'; screen.style.setProperty('--k', k); screen.at = eyeNow; screen.classList.add('isDown');
+  };
   const show = i => {
-    open = i; windows.forEach((b, n) => b.setAttribute('aria-expanded', n === i));
-    if (i >= 0) { const k = Math.min(1, wideNow * .94 / 800); screen.style.left = eyeNow - 400 * k + 'px'; screen.style.setProperty('--k', k); screen.at = eyeNow; }
-    screen.classList.toggle('isDown', i >= 0);
+    const wasOpen = open >= 0; open = i; windows.forEach((b, n) => b.setAttribute('aria-expanded', n === i));
+    if (i < 0) { clearTimeout(swap); swap = 0; screen.classList.remove('isDown'); return; }
+    if (swap) return; if (!wasOpen) { screen.classList.remove('isGone'); return hang(); }
+    // another project while the sign is out: it fades away, then comes down again where you are now
+    screen.classList.add('isGone'); screen.at = eyeNow;
+    swap = setTimeout(() => { swap = 0; screen.classList.add('isReset'); screen.classList.remove('isDown', 'isGone'); screen.offsetWidth; screen.classList.remove('isReset'); hang(); }, 280);
   };
   // a click anywhere outside the sign puts it away. The windows switch it themselves
   document.addEventListener('click', e => { if (open >= 0 && !e.target.closest('.st-screen, .st-window')) show(-1); });
@@ -61,7 +68,7 @@ window.STATION = (() => {
     <label for="ask-mail">Your email</label><input id="ask-mail" type="text" inputmode="email" autocomplete="email" placeholder="you@school.ca" aria-describedby="ask-mail-note"><p class="note" id="ask-mail-note" role="alert"></p>
     <label for="ask-text">Your question</label><textarea id="ask-text" placeholder="Can I come without a team?" aria-describedby="ask-text-note"></textarea><p class="note" id="ask-text-note" role="alert"></p>
     <div class="row"><button class="btn btn-light">Send ${ARROW}</button><a href="mailto:${HELLO}">${HELLO}</a></div><p class="done" role="status"></p>`, wall);
-  card.noValidate = true; onWall(card, 9733, 456);
+  card.noValidate = true; onWall(card, 9313, 456);
   const field = id => card.querySelector('#' + id), wrong = (id, text) => { const f = field(id); f.toggleAttribute('data-wrong', !!text); f.setAttribute('aria-invalid', !!text); field(id + '-note').textContent = text; return text; };
   const checkMail = v => !v ? 'Add your email so we can reply' : !v.includes('@') ? 'This email is missing its @' : !/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v) ? 'This email is missing its ending, like .ca' : '';
   card.oninput = e => { if (e.target.hasAttribute('data-wrong')) wrong(e.target.id, ''); card.querySelector('.done').textContent = ''; };
@@ -98,17 +105,17 @@ window.STATION = (() => {
   /* ---------- the roof: dark ground with an uneven, leafy edge ----------
      Five pieces that fit side by side in any order, because each one starts and ends at the same height. A small letter is the same piece mirrored. */
   const PIECES = {A: 366, B: 125, C: 249, D: 316, E: 134};   // heights
-  [...'CDBcdbCdBcbACDbcbDE'].forEach((k, i) => { const K = k.toUpperCase(), e = picture(roof, `roof${K}.webp`, 600 + i * 600, 0, K === 'E' ? 190 : 601, PIECES[K]); if (k !== K) e.style.transform = 'scaleX(-1)'; });
+  [...'CDBcdbCdBcbACdbcbDE'].forEach((k, i) => { const K = k.toUpperCase(), e = picture(roof, `roof${K}.webp`, 600 + i * 600, 0, K === 'E' ? 190 : 601, PIECES[K]); if (k !== K) e.style.transform = 'scaleX(-1)'; });
   const soil = make('img', 'st-soil', '', roof); soil.alt = ''; soil.dataset.src = 'soil.svg'; soil.width = 3000; soil.height = 236;   // only seen during the fall. The same dark carries on from the stats
 
   /* ---------- nearest layer: bare vines, dark grass, the phone booth ---------- */
   // [picture, left, top, width, height, mirrored]
   const NEAR = [...[[60, 520], [3440, 494], [4900, 416, 1], [7180, 546, 1], [10790, 351]].map(([x, w, m]) => ['vinelong.webp', x, 52 - 10 * w / 520, w, w * 311 / 520, m]),
     ...[[1010, 496], [2472, 558, 1], [4250, 527], [5480, 620], [8250, 620], [9434, 496, 1]].map(([x, w, m]) => ['vineshort.webp', x, 52 - 10 * w / 620, w, w * 161 / 620, m]),
-    ...[[-330, 0], [5010, 0, 1], [8740, 0]].map(([x, , m]) => ['tall.svg', x, 722, 300, 182, m]), ...[[2380, 0, 1], [7300, 0], [9960, 0, 1]].map(([x, , m]) => ['short.svg', x, 772, 240, 132, m])];
+    ...[[-330, 0], [5010, 0, 1], [8740, 0]].map(([x, , m]) => ['tall.svg', x, 722, 300, 182, m]), ...[[2380, 0, 1], [7300, 0], [9500, 0, 1]].map(([x, , m]) => ['short.svg', x, 772, 240, 132, m])];
   const near = NEAR.map(([src, x, y, w, h, m]) => {
     const e = make('img', 'st-near', '', front); e.alt = ''; e.dataset.src = src; e.width = w; e.height = h; e.style.cssText = `top:${y}px;display:none`; return {el: e, x, w, m: m ? ' scaleX(-1)' : '', f: src.startsWith('vine') ? VINES : GRASS, on: false}; });
-  { const e = make('img', 'st-near', '', nearest); e.alt = ''; e.dataset.src = 'booth.webp'; e.width = 420; e.height = 690; e.style.cssText = 'top:210px;display:none'; near.push({el: e, x: 8466, w: 420, m: '', f: FRONT, on: false}); }
+  { const e = make('img', 'st-near', '', nearest); e.alt = ''; e.dataset.src = 'booth.webp'; e.width = 420; e.height = 690; e.style.cssText = 'top:210px;display:none'; near.push({el: e, x: 9803, w: 420, m: '', f: FRONT, on: false}); }
   // the rest of the page is a picture, so only the station is left open to screen readers and the keyboard
   const start = stage => { stage.removeAttribute('aria-hidden'); for (const c of stage.children) c.setAttribute('aria-hidden', 'true'); stage.append(root); };
 
