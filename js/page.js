@@ -25,8 +25,9 @@ const fit = force => {
   const cut = Math.max(0, 900 - h / scale), top = Math.min(cut, 110) + Math.max(0, cut - 110) / 2;
   stage.style.transform = `translate(${(w - 1440 * scale) / 2}px,${-top * scale}px) scale(${scale})`;
   LAY.q = Math.min(1, h / 900 / scale); LAY.top = top;
-  const small = w < 1000, nav = $('nav'); if (nav.small !== small) { nav.small = small; nav.className = small ? 'isSmall' : ''; nav.innerHTML = small ? SMALL_NAV : WIDE_NAV; }
-  const n = Math.min(scale, w / 1140); nav.style.transform = small ? '' : `translate(${(w - 1440 * n) / 2}px,0) scale(${n})`;
+  const small = w < 1000, n = small ? 1 : Math.max(.9, Math.min(1.6, w / 1440));
+  nav.classList.toggle('isSmall', small); if (!small) openMenu(false);
+  nav.style.width = w / n + 'px'; nav.style.transform = n === 1 ? '' : `scale(${n})`; nav.style.setProperty('--edge', Math.min(80, Math.max(32, w / n - 1160)) + 'px');
   $('track').style.height = (LEAD + DROP + REST + STATION.length(LAY)) * scale + h + 'px'; slow.n = 0; slow.from = performance.now() + 1200;
   if (past > 0) scrollTo(0, (LEAD + DROP + REST + past) * scale);
 };
@@ -46,7 +47,7 @@ const frame = now => {
   const at = Math.max(0, scrollY) / scale, y = at - LEAD;
   if (!started && at > 1) { if (still || at > LEAD * 1.5) skipIntro(); else playIntro(now); }   // a page that opens further down has no intro to play
   if (playing && (now - introAt) / 1000 >= INTRO_S) { skipIntro(); scrollTo(0, Math.ceil(LEAD * scale)); requestAnimationFrame(frame); return; }
-  if (y < 0) STATION.draw(-1e4, LAY, still);
+  markNav(y); if (y < 0) STATION.draw(-1e4, LAY, still);
   if (playing) { drawIntro((now - introAt) / 1000); lastRest = -1; }
   else if (y < 0) { if (mode !== 'intro' || lastRest !== at) { drawIntro(still ? (at > LEAD / 2 ? 2.6 : 0) : back(at / LEAD)); lastRest = at; } }
   else {
@@ -101,4 +102,4 @@ window.stationAt = far => { testing = true; STATION.load(); drawDown(3.1, REST +
 window.poseAt = (which, t, extra) => { testing = true; $('water').className = $('ripples').className = $('drops').className = $('sparks').className = ''; turnGears(0); which === 'intro' ? drawIntro(t) : drawDown(t, extra); };
 window.MOTION_TEST = {pose, INTRO, DOWN};
 STATION.start(stage); fit(true); turnGears(0); drawIntro(0);
-Promise.all(['600 20px "Inter Variable"', '400 16px "Inter Variable"'].map(f => document.fonts.load(f))).then(() => document.fonts.ready).then(() => { if (LAY.V < 1440) fit(true); requestAnimationFrame(frame); });
+Promise.all(['500 20px "Inter Variable"', '400 16px "Inter Variable"', '500 29px "Work Sans Variable"'].map(f => document.fonts.load(f))).then(() => document.fonts.ready).then(() => { if (LAY.V < 1440) fit(true); requestAnimationFrame(frame); });

@@ -9,7 +9,7 @@ const SIGN = PIECE.sign.slice(0, PIECE.sign.indexOf('<text')).match(/<(?:path|el
   let a = 1e9, b = 1e9, c = -1e9, e = -1e9; warpPath(d, (x, y) => { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); e = Math.max(e, y); return [x, y]; }, OX, OY); return {el, d, a, b, c, e}; });
 const signArt = () => {                              // the board stretches, everything hung on it keeps its shape
   const {T, lerp, V} = LAY, x0 = lerp(102, 536, T), w = lerp(560, 368, T), big = lerp(20, 19, T), small = lerp(16, 15.5, T), tx = lerp(28, 24, T), room = w - tx * 2;
-  const a = wrapText(BOLD, 600, big, -.017, room), b = wrapText(BODY, 400, small, -.011, room), high = Math.max(274, 103 + 24 * (a.length - 1) + 39 + 20 * (b.length - 1) + 44);
+  const a = wrapText(BOLD, 500, big, -.04, room), b = wrapText(BODY, 400, small, -.04, room), high = Math.max(274, 103 + 24 * (a.length - 1) + 39 + 20 * (b.length - 1) + 44);
   const foot = lerp(0, 40, T), top = 760 + foot - high, k = w / 560;
   const X = x => x0 + (x - 102) * k, Y = y => y < 560 ? y + top - 486 : y > 748 ? y + foot : lerp(560 + top - 486, 748 + foot, (y - 560) / 188);
   const art = SIGN.map(q => {
@@ -20,7 +20,7 @@ const signArt = () => {                              // the board stretches, eve
     return `<g transform="translate(${dx} ${dy})">${q.el}</g>`;
   }).join('');
   const say = (lines, y, step, size, weight, color, sp) => `<text fill="${color}" font-family="Inter Variable,Inter,sans-serif" font-size="${size}" font-weight="${weight}" letter-spacing="${sp}em">${lines.map((l, i) => `<tspan x="${OX + x0 + tx}" y="${OY + y + i * step}">${l}</tspan>`).join('')}</text>`;
-  return {box: [x0 - 32, top - 46, w + 80, 846 + foot - top + 46], foot, html: art + say(['About Hack the 6ix'], top + 48.3, 0, 20, 500, '#FBE4C1', -.017) + say(a, top + 103.3, 24, big, 600, '#FBE4C1', -.017) + say(b, top + 103.3 + 24 * (a.length - 1) + 38.5, 20, small, 400, '#CCD6CD', -.011)};
+  return {box: [x0 - 32, top - 46, w + 80, 846 + foot - top + 46], foot, html: art + say(['About Hack the 6ix'], top + 48.3, 0, 20, 500, '#FBE4C1', -.04) + say(a, top + 103.3, 24, big, 500, '#FBE4C1', -.04) + say(b, top + 103.3 + 24 * (a.length - 1) + 38.5, 20, small, 400, '#CCD6CD', -.04)};
 };
 const heroLayout = () => {
   const {T, V, L, R, lerp} = LAY, wide = V > 1439.5, st = lerp(1, .78, T), S = about(st, 720, 704), move = (x, y = 0) => `translate(${x} ${y})`;
@@ -28,7 +28,7 @@ const heroLayout = () => {
   HERO = {dx: 720 + (781.9 - 720) * st - 781.9, dy: 704 + (503.4 - 704) * st - 503.4, sky: lerp(1, 1.15, T), lift: lerp(0, -140, T), side: lerp(0, -36, T), clock: [lerp(0, -230, T), 0], sign: [0, lerp(0, -330, T)], bug: lerp(1, .62, T), foot: 0};
   fill('skyline', [130, 500, 1420, 760], piece('skyline'));
   if (V >= 1120) fill('headline', [190, 240, 1060, 300], wide ? piece('headline') : piece('headline').replace(/(<tspan x=')(\d+\.?\d*)/g, (m, a, x) => a + (x < 2500 ? +x + L * .85 : x - L * .85)));
-  else { const top = 82 / scale + 12, f = Math.min(lerp(1.05, .74, (1120 - Math.max(416, V)) / 704), (294 - top) / 272), x = OX + L + lerp(60, 32, T), y = OY + top + 90 * f, t = (s, z, X, Y) => `<text fill="#0F4455" font-family="Work Sans Variable,Work Sans,sans-serif" font-size="${z}" font-weight="500" letter-spacing="-.055em"><tspan x="${X}" y="${Y}">${s}</tspan></text>`;
+  else { const top = 82 / scale + 12, f = Math.min(lerp(1.05, .74, (1120 - Math.max(416, V)) / 704), (294 - top) / 272), x = OX + L + lerp(60, 32, T), y = OY + top + 90 * f, t = (s, z, X, Y) => `<text fill="#0F4455" font-family="Work Sans Variable,Work Sans,sans-serif" font-size="${z}" font-weight="500" letter-spacing="-.04em"><tspan x="${X}" y="${Y}">${s}</tspan></text>`;
     fill('headline', [L, 60, V, 400], grp(move(-OX, -OY), t('Hack', 128 * f, x, y) + t('the 6ix', 128 * f, x, y + 120 * f) + t('Myhal Toronto, July 1, 2027', 38 * f, x + 4 * f, y + 180 * f))); }
   const full = clip([0, 0, 1440, 754]);
   fill('wall', clip([0, 0, 1440, 712]), wide ? piece('wall') : grp(S, piece('wall')));

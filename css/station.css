@@ -14,11 +14,13 @@
 .st-side svg{display:block}
 .st-wall,.st-front,.st-roof,.st-nearest{pointer-events:none}
 .st-layer .st-near{left:0}
-.st-name{will-change:transform;position:absolute;left:0;top:415.6px;width:1440px;text-align:center;font:500 120px/141px 'Work Sans Variable','Work Sans',sans-serif;letter-spacing:.06em;color:#0f4455;white-space:nowrap}
-.st-window{will-change:transform;position:absolute;top:195px;width:345px;height:260px;padding:16px;border:0;border-radius:26px;background:none;cursor:pointer;font:600 20px/28px 'Work Sans Variable','Work Sans',sans-serif;color:#f9cf95}
-.st-window b{display:block;height:34px;padding-top:4px;box-sizing:border-box;font-weight:600;background:#232828;border-radius:16px 16px 0 0}
+.st-name{will-change:transform;position:absolute;left:0;top:415.6px;width:1440px;text-align:center;font:500 120px/141px 'Work Sans Variable','Work Sans',sans-serif;letter-spacing:-.04em;color:#0f4455;white-space:nowrap}
+.st-window{will-change:transform;position:absolute;top:195px;width:345px;height:260px;padding:16px;border:0;border-radius:26px;background:none;cursor:pointer;font:500 20px/28px 'Work Sans Variable','Work Sans',sans-serif;letter-spacing:-.04em;color:#f9cf95}
+.st-window b{display:block;height:34px;padding-top:4px;box-sizing:border-box;font-weight:500;background:#232828;border-radius:16px 16px 0 0}
+.st-window::after{content:'';position:absolute;inset:16px 16px 17px;border-radius:16px 16px 14px 14px;background:#a3c8d2;opacity:0;transition:opacity .45s ease;pointer-events:none}
 .st-window span{display:block;height:193px;border-top:3px solid #6d736d;background:#050808 center/cover;border-radius:0 0 14px 14px}
-.st-window:hover b{background:#35403e}
+@media(hover:hover){.st-window:hover::after{opacity:.2}}
+.st-window[aria-expanded=true]::after{opacity:.2}
 .st-window:focus-visible{outline:4px solid #f9cf95;outline-offset:3px}
 .st-screen{position:absolute;top:16px;width:800px;height:516px;transform:translateY(-560px);transform-origin:0 0;transition:transform .7s cubic-bezier(.3,0,.2,1),visibility 0s .7s;visibility:hidden;pointer-events:auto;--k:1}
 .st-screen.isDown{transform:scale(var(--k));transition:transform .7s cubic-bezier(.3,0,.2,1);visibility:inherit}

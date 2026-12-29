@@ -1,6 +1,4 @@
 /* Puts poses on screen, skips what is hidden, and keeps the layer order. */
-const WIDE_NAV = svg([180, 14, 1080, 64], piece('nav')), SMALL_NAV = '<div class="small"><b>Hack the 6ix</b><span class="apply">Apply</span><span class="menu"><i></i><i></i><i></i></span></div>';
-
 /* ---------- putting a pose on screen ---------- */
 let floorAt = 900;
 const put = (L, m, o = 1, blur = 0) => {
