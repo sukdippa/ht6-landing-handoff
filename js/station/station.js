@@ -8,7 +8,7 @@
 window.STATION = (() => {
   const WIDE = 12000, A = 5190, B = 8390;          // the wall is open from A to B, and the train stands behind
   const LEAN = .22;                                // how strong the depth is. 0 is flat
-  const BEHIND = .12, FRONT = .1;                  // the train moves a little slower than the wall, the hanging vines a little faster
+  const BEHIND = .12, FRONT = .1, GRASS = .2, VINES = .4;   // the train moves a little slower than the wall. The booth, the front grass and the hanging vines move faster, in that order
   const FALL = 1080, HOLD = 140;                   // scroll for the fall, then a short rest on the station name
   const EARTH = 240;                               // how much dark soil and grass sits on top of the station, where the stats end
   const TILE = 180, BACK = 766, BASE = 862;        // floor tile width, the platform edge, the foot of the wall
@@ -51,6 +51,25 @@ window.STATION = (() => {
   document.addEventListener('click', e => { if (open >= 0 && !e.target.closest('.st-screen, .st-window')) show(-1); });
   addEventListener('keydown', e => { if (e.key === 'Escape') show(-1); });
 
+  /* ---------- interface on the wall: the sponsor button and the question card ----------
+     HELLO is where both lead for now. There is no server yet, so the form checks what you typed and sends nothing. Web dev: connect it in onsubmit. */
+  const HELLO = 'hello@hackthe6ix.com', ARROW = '<svg width="16" height="16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  const onWall = (el, x, w) => { el.style.left = x + 'px'; items.push({el, x, w, parent: wall, on: true}); };
+  const sponsor = make('a', 'btn btn-light btn-large st-sponsor', 'Become a sponsor', wall); sponsor.href = 'mailto:' + HELLO; onWall(sponsor, 4097.5, 295);
+  const MOSS = '<img class="moss" style="left:26px;top:-8.5px" src="assets/station/mossleft.webp" alt="" width="192" height="21"><img class="moss" style="right:30px;top:-7.5px" src="assets/station/mossright.webp" alt="" width="108" height="19">';
+  const card = make('form', 'st-card', `${MOSS}<h2>Contact Us</h2>
+    <label for="ask-mail">Your email</label><input id="ask-mail" type="text" inputmode="email" autocomplete="email" placeholder="you@school.ca" aria-describedby="ask-mail-note"><p class="note" id="ask-mail-note" role="alert"></p>
+    <label for="ask-text">Your question</label><textarea id="ask-text" placeholder="Can I come without a team?" aria-describedby="ask-text-note"></textarea><p class="note" id="ask-text-note" role="alert"></p>
+    <div class="row"><button class="btn btn-light">Send ${ARROW}</button><a href="mailto:${HELLO}">${HELLO}</a></div><p class="done" role="status"></p>`, wall);
+  card.noValidate = true; onWall(card, 9733, 456);
+  const field = id => card.querySelector('#' + id), wrong = (id, text) => { const f = field(id); f.toggleAttribute('data-wrong', !!text); f.setAttribute('aria-invalid', !!text); field(id + '-note').textContent = text; return text; };
+  const checkMail = v => !v ? 'Add your email so we can reply' : !v.includes('@') ? 'This email is missing its @' : !/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v) ? 'This email is missing its ending, like .ca' : '';
+  card.oninput = e => { if (e.target.hasAttribute('data-wrong')) wrong(e.target.id, ''); card.querySelector('.done').textContent = ''; };
+  card.onsubmit = e => {
+    e.preventDefault(); const a = wrong('ask-mail', checkMail(field('ask-mail').value.trim())), b = wrong('ask-text', field('ask-text').value.trim() ? '' : 'Type your question first');
+    card.querySelector('.done').textContent = a || b ? '' : 'This is a preview, so nothing was sent.'; if (a || b) field(a ? 'ask-mail' : 'ask-text').focus({preventScroll: true});
+  };
+
   /* ---------- wall corners, floor ---------- */
   const deep = y => 128 + (y - 96) * 638 / 766;    // where a height on the wall ends up at the back of its side
   const joints = [...Array(13)].map((_, i) => `M0 ${142 + 54 * i}L160 ${deep(142 + 54 * i).toFixed(1)}`).join('');
@@ -84,12 +103,12 @@ window.STATION = (() => {
 
   /* ---------- nearest layer: bare vines, dark grass, the phone booth ---------- */
   // [picture, left, top, width, height, mirrored]
-  const NEAR = [...[[-120, 520], [3440, 494], [4900, 416, 1], [7180, 546, 1], [10790, 351]].map(([x, w, m]) => ['vinelong.webp', x, 52 - 10 * w / 520, w, w * 311 / 520, m]),
+  const NEAR = [...[[60, 520], [3440, 494], [4900, 416, 1], [7180, 546, 1], [10790, 351]].map(([x, w, m]) => ['vinelong.webp', x, 52 - 10 * w / 520, w, w * 311 / 520, m]),
     ...[[1010, 496], [2472, 558, 1], [4250, 527], [5480, 620], [8250, 620], [9434, 496, 1]].map(([x, w, m]) => ['vineshort.webp', x, 52 - 10 * w / 620, w, w * 161 / 620, m]),
     ...[[-330, 0], [5010, 0, 1], [8740, 0]].map(([x, , m]) => ['tall.svg', x, 722, 300, 182, m]), ...[[2380, 0, 1], [7300, 0], [9960, 0, 1]].map(([x, , m]) => ['short.svg', x, 772, 240, 132, m])];
   const near = NEAR.map(([src, x, y, w, h, m]) => {
-    const e = make('img', 'st-near', '', front); e.alt = ''; e.dataset.src = src; e.width = w; e.height = h; e.style.cssText = `top:${y}px;display:none`; return {el: e, x, w, m: m ? ' scaleX(-1)' : '', on: false}; });
-  { const e = make('img', 'st-near', '', nearest); e.alt = ''; e.dataset.src = 'booth.webp'; e.width = 420; e.height = 690; e.style.cssText = 'top:210px;display:none'; near.push({el: e, x: 8466, w: 420, m: '', on: false}); }
+    const e = make('img', 'st-near', '', front); e.alt = ''; e.dataset.src = src; e.width = w; e.height = h; e.style.cssText = `top:${y}px;display:none`; return {el: e, x, w, m: m ? ' scaleX(-1)' : '', f: src.startsWith('vine') ? VINES : GRASS, on: false}; });
+  { const e = make('img', 'st-near', '', nearest); e.alt = ''; e.dataset.src = 'booth.webp'; e.width = 420; e.height = 690; e.style.cssText = 'top:210px;display:none'; near.push({el: e, x: 8466, w: 420, m: '', f: FRONT, on: false}); }
   // the rest of the page is a picture, so only the station is left open to screen readers and the keyboard
   const start = stage => { stage.removeAttribute('aria-hidden'); for (const c of stage.children) c.setAttribute('aria-hidden', 'true'); stage.append(root); };
 
@@ -117,12 +136,12 @@ window.STATION = (() => {
       soil.style.display = y > 0 ? '' : 'none'; }
     const s = Math.max(0, Math.min(WIDE - view.R, far - D - HOLD)), eye = s + 720;
     if (eye === lastEye && view.V === lastV) return;
-    if (view.V !== lastV) { const k = Math.min(1, view.V * .84 / 830); name.style.transform = `scale(${k})`; }
+    if (view.V !== lastV) { const c = Math.min(456, view.V - 32); card.style.width = c + 'px'; card.style.marginLeft = (456 - c) / 2 + 'px'; const k = Math.min(1, view.V * .84 / 830); name.style.transform = `scale(${k})`; }
     lastEye = eyeNow = eye; lastV = wideNow = view.V;
     const slow = (eye - (A + B) / 2) * BEHIND, L = view.L - 60, R = view.R + 60;
     move(wall, -s); move(roof, -s); move(back, slow - s);
     for (const it of items) { const x = it.x - s + (it.parent === back ? slow : 0); let v = x < R + 500 && x + it.w > L - 500; seen(it, v); }
-    for (const it of near) { const x = it.x - s - (eye - it.x - it.w / 2) * FRONT, v = x < R + 300 && x + it.w > L - 300; seen(it, v); if (v) move(it.el, x, it.m); }
+    for (const it of near) { const x = it.x - s - (eye - it.x - it.w / 2) * it.f, v = x < R + 300 && x + it.w > L - 300; seen(it, v); if (v) move(it.el, x, it.m); }
     seen(title, s < 1500);
     if (open >= 0 && Math.abs(eye - screen.at) > view.V * .75) show(-1);
     // depth
