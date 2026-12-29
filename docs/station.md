@@ -43,7 +43,7 @@
 ![Phone: the station name, a sponsor board, the project screen, the question form and the team sign](img/station-phone.webp)
 
 - **Same ride, shorter strip.** You still scroll down and move sideways past everything in the same order. It isn't restacked into a list.
-- **One sponsor board fills the screen at a time,** with the edge of the next one showing.
+- **One sponsor board fits the screen at a time.**
 - **The mossy side wall stays in view** at the start, with the station name fitted beside it.
 - **The project screen is taller and narrower,** so its text stays readable.
 - **From the "Become a sponsor" button on,** it's the desktop strip, with a smaller team sign.
