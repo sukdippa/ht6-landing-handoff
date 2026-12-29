@@ -9,7 +9,7 @@
 1. **The drop.** Scrolling lowers the camera. The floor gets thinner as it rises, becomes a flat line at the middle of the screen, then opens the other way so you see its underside.
 2. **The water connects both rooms.** The puddle in the station spills through a crack and becomes the waterfall you follow down.
 3. **The cave.** Gears turn, water falls, and a few sparks glow and fade. The numbers sit on the ledges as you scroll past.
-4. **The way out.** The pool at the bottom gives way to dark grass and soil, and then the next floor.
+4. **The way out.** The pool at the bottom gives way to dark grass and solid ground, and the station is underneath.
 
 The scroll drives all the camera movement, forwards and backwards. Gears, water and sparks run on their own.
 

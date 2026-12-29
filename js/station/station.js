@@ -2,10 +2,9 @@
    Scrolling first drops through the ceiling, then slides the station sideways.
    World positions are the pixels of the Figma strip (12010 x 900). "eye" is the world position at the middle of the window.
 
-   Three things change with the eye, so the station feels deep:
+   Two things change with the eye, so the station feels deep:
    1. Floor tile lines at the train lean away from the middle: straight in the centre, slanted at the sides.
-   2. The side of the wall opens as its corner moves away from the middle, and folds flat when the corner is centred.
-   3. The bottom of the floor above opens once that floor has risen past the middle of the window, like the Union Station floor. */
+   2. The side of the wall opens as its corner moves away from the middle, and folds flat when the corner is centred. */
 window.STATION = (() => {
   const WIDE = 12000, A = 5190, B = 8390;          // the wall is open from A to B, and the train stands behind
   const LEAN = .22;                                // how strong the depth is. 0 is flat
@@ -19,7 +18,7 @@ window.STATION = (() => {
   const make = (tag, cls, html = '', parent) => { const e = document.createElement(tag); if (cls) e.className = cls; e.innerHTML = html; if (parent) parent.append(e); return e; };
   const root = make('section', 'station'); root.setAttribute('aria-label', 'Sponsors station');
   const layer = name => make('div', 'st-layer st-' + name, '', root);
-  const back = layer('back'), floor = layer('floor'), wall = layer('wall'), front = layer('front');
+  const back = layer('back'), floor = layer('floor'), wall = layer('wall'), roof = layer('roof'), front = layer('front'), nearest = layer('nearest');
   const items = [];                                // everything that is only shown while it is near the window
 
   // Every picture is its own layer that the browser only slides, and it is only there while it is near the window. That is what keeps scrolling light.
@@ -28,9 +27,10 @@ window.STATION = (() => {
     const e = make('img', '', '', parent); e.alt = ''; e.decoding = 'async'; e.dataset.src = src; e.width = w; e.height = h;
     e.style.cssText = `left:${x}px;top:${y}px;display:none`; items.push({el: e, x, w, parent, on: false}); return e;
   };
-  const TOPS = {'-1': 50, 3: 56, 4: 42, 9: 28, 10: 776, 11: 586, 12: 655, 15: 56, 17: 56, 19: 0}, TALL = {'-1': 850, 0: 852, 1: 848, 2: 838, 3: 820, 4: 853, 5: 848, 6: 849, 7: 838, 8: 824, 9: 825, 10: 103, 11: 280, 12: 205, 13: 817, 14: 850, 15: 830, 16: 828, 17: 844, 18: 852, 19: 900};
+  const TOPS = {0: 0, 4: 42, 8: 55, 9: 28, 10: 776, 11: 586, 12: 655, 19: 0}, TALL = {0: 900, 1: 840, 2: 830, 3: 820, 4: 853, 5: 840, 6: 841, 7: 830, 8: 817, 9: 825, 10: 103, 11: 280, 12: 205, 13: 809, 14: 830, 15: 830, 16: 820, 17: 844, 18: 844, 19: 900};
   for (let i = 8; i < 14; i++) picture(back, `train${i}.webp`, i * 600, 0, 601, i < 12 ? 770 : i === 12 ? 774 : 773);
-  for (let i = -1; i < 20; i++) picture(wall, `wall${i < 0 ? 'start' : i}.webp`, i * 600, TOPS[i] ?? 48, 601, TALL[i]);
+  make('div', 'st-dark', '', wall);                // the inside of the left wall, for wide windows
+  for (let i = 0; i < 20; i++) picture(wall, `wall${i}.webp`, i * 600, TOPS[i] ?? 56, 601, TALL[i]);
 
   /* ---------- train windows: buttons, so a project can open on the hanging screen ---------- */
   const windows = NAMES.map((name, i) => {
@@ -55,7 +55,7 @@ window.STATION = (() => {
   const deep = y => 128 + (y - 96) * 638 / 766;    // where a height on the wall ends up at the back of its side
   const joints = [...Array(13)].map((_, i) => `M0 ${142 + 54 * i}L160 ${deep(142 + 54 * i).toFixed(1)}`).join('');
   const side = (cls, flip) => make('div', 'st-side ' + cls, `<svg width="160" height="900" viewBox="0 0 160 900" fill="none"><g${flip ? ' transform="translate(160 0) scale(-1 1)"' : ''}>
-    <linearGradient id="g${cls}"><stop stop-color="#5d7560"/><stop offset="1" stop-color="#29483f"/></linearGradient>
+    <linearGradient id="g${cls}"><stop stop-color="#7d7b58"/><stop offset="1" stop-color="#3e4a3c"/></linearGradient>
     <path d="M0 84L160 118V766L0 862Z" fill="url(#g${cls})"/><path d="${joints}M88 100V808" stroke="#1f1d14" stroke-opacity=".5" stroke-width="1.5"/>
     <path d="M0 834L160 742.7V766L0 862Z" fill="#0c3a33"/><path d="M0 84L160 118V166.3L0 142Z" fill="#155a4e"/><path d="M158 118V766" stroke="#1f1d14" stroke-opacity=".6" stroke-width="4"/><path d="M0 862L160 766H250L80 862Z" fill="#151b1c" fill-opacity=".3"/></g></svg>`, root);
   const left = side('st-left'), right = side('st-right', true);
@@ -76,17 +76,20 @@ window.STATION = (() => {
     `<i style="left:${x - w / 2}px;width:${w}px;height:${w}px;animation-duration:${t}s;animation-delay:${-i * .57}s"></i>`
     + [[-22, -32], [20, -40]].map(([dx, dy], n) => `<b style="left:${x - 3.5}px;width:${6 + n % 3}px;height:${6 + n % 3}px;--x:${dx}px;--y:${dy}px;animation-duration:${t}s;animation-delay:${-i * .57 + n * .02}s"></b>`).join('')).join(''), wall);
 
-  /* ---------- nearest layer: the floor above, bare vines, dark grass ---------- */
-  const slab = make('div', 'st-slab', '<i></i>', root), bottom = slab.firstChild;   // plain slabs, 118 wide, like the Union Station floor. The child is its bottom, which opens
-  const soil = make('img', 'st-soil', '', root); soil.alt = ''; soil.dataset.src = 'soil.svg'; soil.width = 3000; soil.height = 236;   // only seen during the fall
-  const ROOF = 11560, SLAB = 118, SLABS = 2950;    // where the floor above ends (the escalator goes up there), one slab, and the width of the strip
-  root.append(slab, soil);   // in front of the vines, so their ends are never seen
+  /* ---------- the roof: dark ground with an uneven, leafy edge ----------
+     Five pieces that fit side by side in any order, because each one starts and ends at the same height. A small letter is the same piece mirrored. */
+  const PIECES = {A: 366, B: 125, C: 249, D: 316, E: 134};   // heights
+  [...'CDBcdbCdBcbACDbcbDE'].forEach((k, i) => { const K = k.toUpperCase(), e = picture(roof, `roof${K}.webp`, 600 + i * 600, 0, K === 'E' ? 190 : 601, PIECES[K]); if (k !== K) e.style.transform = 'scaleX(-1)'; });
+  const soil = make('img', 'st-soil', '', roof); soil.alt = ''; soil.dataset.src = 'soil.svg'; soil.width = 3000; soil.height = 236;   // only seen during the fall. The same dark carries on from the stats
+
+  /* ---------- nearest layer: bare vines, dark grass, the phone booth ---------- */
   // [picture, left, top, width, height, mirrored]
   const NEAR = [...[[-120, 520], [3190, 494], [4900, 416, 1], [7180, 546, 1], [10790, 351]].map(([x, w, m]) => ['vinelong.webp', x, 52 - 10 * w / 520, w, w * 311 / 520, m]),
     ...[[1010, 496], [2472, 558, 1], [4250, 527], [5480, 620], [8250, 620], [9434, 496, 1]].map(([x, w, m]) => ['vineshort.webp', x, 52 - 10 * w / 620, w, w * 161 / 620, m]),
     ...[[-330, 0], [5010, 0, 1], [8740, 0]].map(([x, , m]) => ['tall.svg', x, 722, 300, 182, m]), ...[[2380, 0, 1], [7300, 0], [9960, 0, 1]].map(([x, , m]) => ['short.svg', x, 772, 240, 132, m])];
   const near = NEAR.map(([src, x, y, w, h, m]) => {
     const e = make('img', 'st-near', '', front); e.alt = ''; e.dataset.src = src; e.width = w; e.height = h; e.style.cssText = `top:${y}px;display:none`; return {el: e, x, w, m: m ? ' scaleX(-1)' : '', on: false}; });
+  { const e = make('img', 'st-near', '', nearest); e.alt = ''; e.dataset.src = 'booth.webp'; e.width = 360; e.height = 720; e.style.cssText = 'top:190px;display:none'; near.push({el: e, x: 8484, w: 360, m: '', on: false}); }
   // the rest of the page is a picture, so only the station is left open to screen readers and the keyboard
   const start = stage => { stage.removeAttribute('aria-hidden'); for (const c of stage.children) c.setAttribute('aria-hidden', 'true'); stage.append(root); };
 
@@ -111,19 +114,17 @@ window.STATION = (() => {
     if (!vis) return;
     const y = Math.max(0, D - far), at0 = y + view.top; if (at0 !== lastY || view.q !== lastQ) {
       lastY = at0; lastQ = view.q; root.style.transform = `translate3d(${(720 * (1 - view.q)).toFixed(2)}px,${at0.toFixed(2)}px,0) scale(${view.q.toFixed(5)})`;
-      const o = Math.max(0, Math.min(1, 1 - y / view.q / 450)); bottom.style.transform = `scaleY(${o.toFixed(4)})`; soil.style.display = y > 0 ? '' : 'none'; }
+      soil.style.display = y > 0 ? '' : 'none'; }
     const s = Math.max(0, Math.min(WIDE - view.R, far - D - HOLD)), eye = s + 720;
     if (eye === lastEye && view.V === lastV) return;
     if (view.V !== lastV) { const k = Math.min(1, view.V * .84 / 830); name.style.transform = `scale(${k})`; }
     lastEye = eyeNow = eye; lastV = wideNow = view.V;
     const slow = (eye - (A + B) / 2) * BEHIND, L = view.L - 60, R = view.R + 60;
-    move(wall, -s); move(back, slow - s);
+    move(wall, -s); move(roof, -s); move(back, slow - s);
     for (const it of items) { const x = it.x - s + (it.parent === back ? slow : 0); let v = x < R + 500 && x + it.w > L - 500; seen(it, v); }
     for (const it of near) { const x = it.x - s - (eye - it.x - it.w / 2) * FRONT, v = x < R + 300 && x + it.w > L - 300; seen(it, v); if (v) move(it.el, x, it.m); }
     seen(title, s < 1500);
     if (open >= 0 && Math.abs(eye - screen.at) > view.V * .75) show(-1);
-    // the floor above repeats every slab, so one strip is enough. At its end the strip stops with it
-    const end = ROOF - s; move(slab, end - SLABS - Math.max(0, Math.floor((end - R - SLAB) / SLAB)) * SLAB);
     // depth
     const a = A - s, b = B - s, gap = b > L && a < R;
     if (floor.on !== gap) { floor.on = gap; floor.style.visibility = under.style.visibility = back.style.visibility = gap ? 'inherit' : 'hidden'; }

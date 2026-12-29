@@ -6,7 +6,7 @@
 
 ## What happens
 
-1. **Arriving.** You sink through dark soil and the ceiling, and land on the station name. Water drips from the pool above.
+1. **Arriving.** You sink through solid dark ground, come out under its leafy edge, and land on the station name. Water drips from the pool above.
 2. **Turning sideways.** The visitor keeps scrolling down as normal, and the station moves sideways.
 3. **The sponsors.** One lightbox ad per tier, in order: Titanium, Gold, Silver, Bronze. A sign for becoming a sponsor hangs between them.
 4. **The train.** The wall ends and you see the platform and the train behind it. Each window is a project.
@@ -23,13 +23,13 @@
 
 - **The visitor never has to scroll sideways.** Normal scrolling drives it, with a mouse, trackpad, touch or keyboard.
 - **You see the station name first,** the moment you land.
-- **It looks like the TTC.** Cream wall, big blue lettering, green band, silver train. The wall fades from green at the top to warm cream lower down, so it belongs with Union Station and the cave.
+- **It looks like the TTC.** Cream wall, big blue lettering, green band, silver train. The wall turns slightly green near the roof and stays clean cream lower down. Keep that fade subtle, or the wall looks washed out.
 - **Perspective follows you.** Floor lines are straight in the middle of the screen and lean outwards at the sides. The end of the wall has thickness, and opens or folds as you pass it. Floor lines only show at the train.
-- **The drop follows the same eye-level rule as the stats floor.** You see the underside of the ceiling once it's above you.
+- **The roof is one mass of dark ground.** It's the darkest green on the page, with an uneven, leafy lower edge all the way along. It has no tiles and no underside, so it carries straight on from the bottom of the stats.
 - **Flat, matte and calm, like the stats.** A few well-chosen colours in layers. No outlines, shine or cracks on the bricks.
-- **It reads as one scene, not placed assets.** Plants grow in a few chosen clumps, out of dark ground or from the very top, and the dark areas balance the bright wall. The clumps are [components in Figma](https://www.figma.com/design/1oqMdWhAOGEV5mDF2Is2Kv/Landing?node-id=390-858), so reuse them.
+- **It reads as one scene, not placed assets.** Plants grow in a few chosen clumps and always out of rock, ground or the roof, so nothing floats. The dark areas balance the bright wall. The clumps are [components in Figma](https://www.figma.com/design/1oqMdWhAOGEV5mDF2Is2Kv/Landing?node-id=390-858), so reuse them.
 - **No light from above.** There's only soil and water up there.
-- **Bare dark vines hang closest to the viewer** and move slightly faster than the wall. Their ends stay hidden behind the floor above.
+- **Bare dark vines hang closest to the viewer** with the phone booth, and move slightly faster than the wall. The vines' ends stay hidden in the roof.
 - **Nothing at the bottom gets cut off** in a short window. The station shrinks to fit the height.
 - **Sponsor logos stay readable.** Boards are cream because most logos are dark. White logos get a dark plate.
 
@@ -38,6 +38,7 @@
 - The page is one tall, normal page. The scene is fixed in place, and the scroll position decides how far along the station you are.
 - The floor is one flat drawing of tiles, laid down with a single CSS 3D transform. Slide it and the lines lean by themselves. The side of the wall is one drawing that stretches. The comments in `js/station/station.js` explain both.
 - The artwork is cut into strips. Each strip is its own layer that only slides, and it's only there while it's near the window. That is what keeps the ride light.
+- The roof is five pictures that fit side by side in any order, mirrored or not. One string of letters in `js/station/station.js` sets the order.
 - The strips only start loading once you begin the drop into the stats.
 - The train windows are real buttons, so they work with a keyboard.
 
