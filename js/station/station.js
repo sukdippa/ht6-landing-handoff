@@ -28,9 +28,9 @@ window.STATION = (() => {
     const e = make('img', '', '', parent); e.alt = ''; e.decoding = 'async'; e.dataset.src = src; e.width = w; e.height = h;
     e.style.cssText = `left:${x}px;top:${y}px;display:none`; items.push({el: e, x, w, parent, on: false}); return e;
   };
-  const TOPS = {4: 42, 8: 55, 9: 28, 10: 776, 11: 586, 12: 655, 19: 0}, TALL = {'-1': 817, 0: 832, 1: 840, 2: 830, 3: 820, 4: 853, 5: 840, 6: 841, 7: 830, 8: 819, 9: 825, 10: 103, 11: 280, 12: 205, 13: 812, 14: 842, 15: 830, 16: 820, 17: 844, 18: 844, 19: 900};
+  const TOPS = {'-1': 50, 3: 56, 4: 42, 9: 28, 10: 776, 11: 586, 12: 655, 15: 56, 17: 56, 19: 0}, TALL = {'-1': 850, 0: 852, 1: 848, 2: 838, 3: 820, 4: 853, 5: 848, 6: 849, 7: 838, 8: 824, 9: 825, 10: 103, 11: 280, 12: 205, 13: 817, 14: 850, 15: 830, 16: 828, 17: 844, 18: 852, 19: 900};
   for (let i = 8; i < 14; i++) picture(back, `train${i}.webp`, i * 600, 0, 601, i < 12 ? 770 : i === 12 ? 774 : 773);
-  for (let i = -1; i < 20; i++) picture(wall, `wall${i < 0 ? 'start' : i}.webp`, i * 600, TOPS[i] ?? 56, 601, TALL[i]);
+  for (let i = -1; i < 20; i++) picture(wall, `wall${i < 0 ? 'start' : i}.webp`, i * 600, TOPS[i] ?? 48, 601, TALL[i]);
 
   /* ---------- train windows: buttons, so a project can open on the hanging screen ---------- */
   const windows = NAMES.map((name, i) => {
@@ -55,7 +55,7 @@ window.STATION = (() => {
   const deep = y => 128 + (y - 96) * 638 / 766;    // where a height on the wall ends up at the back of its side
   const joints = [...Array(13)].map((_, i) => `M0 ${142 + 54 * i}L160 ${deep(142 + 54 * i).toFixed(1)}`).join('');
   const side = (cls, flip) => make('div', 'st-side ' + cls, `<svg width="160" height="900" viewBox="0 0 160 900" fill="none"><g${flip ? ' transform="translate(160 0) scale(-1 1)"' : ''}>
-    <linearGradient id="g${cls}"><stop stop-color="#8c8260"/><stop offset="1" stop-color="#5b5540"/></linearGradient>
+    <linearGradient id="g${cls}"><stop stop-color="#5d7560"/><stop offset="1" stop-color="#29483f"/></linearGradient>
     <path d="M0 84L160 118V766L0 862Z" fill="url(#g${cls})"/><path d="${joints}M88 100V808" stroke="#1f1d14" stroke-opacity=".5" stroke-width="1.5"/>
     <path d="M0 834L160 742.7V766L0 862Z" fill="#0c3a33"/><path d="M0 84L160 118V166.3L0 142Z" fill="#155a4e"/><path d="M158 118V766" stroke="#1f1d14" stroke-opacity=".6" stroke-width="4"/><path d="M0 862L160 766H250L80 862Z" fill="#151b1c" fill-opacity=".3"/></g></svg>`, root);
   const left = side('st-left'), right = side('st-right', true);
@@ -80,11 +80,11 @@ window.STATION = (() => {
   const slab = make('div', 'st-slab', '<i></i>', root), bottom = slab.firstChild;   // plain slabs, 118 wide, like the Union Station floor. The child is its bottom, which opens
   const soil = make('img', 'st-soil', '', root); soil.alt = ''; soil.dataset.src = 'soil.svg'; soil.width = 3000; soil.height = 236;   // only seen during the fall
   const ROOF = 11560, SLAB = 118, SLABS = 2950;    // where the floor above ends (the escalator goes up there), one slab, and the width of the strip
-  root.insertBefore(slab, front); root.insertBefore(soil, front);
+  root.append(slab, soil);   // in front of the vines, so their ends are never seen
   // [picture, left, top, width, height, mirrored]
-  const NEAR = [...[[-120, 520], [3190, 494], [4900, 416, 1], [7180, 546, 1], [10790, 351]].map(([x, w, m]) => ['vinelong.webp', x, 66 - 10 * w / 520, w, w * 311 / 520, m]),
-    ...[[1010, 496], [2472, 558, 1], [4250, 527], [5480, 620], [8250, 620], [9434, 496, 1]].map(([x, w, m]) => ['vineshort.webp', x, 66 - 10 * w / 620, w, w * 161 / 620, m]),
-    ...[[-120, 0], [5010, 0, 1], [8740, 0]].map(([x, , m]) => ['tall.svg', x, 722, 300, 182, m]), ...[[2380, 0, 1], [7300, 0], [9960, 0, 1]].map(([x, , m]) => ['short.svg', x, 772, 240, 132, m])];
+  const NEAR = [...[[-120, 520], [3190, 494], [4900, 416, 1], [7180, 546, 1], [10790, 351]].map(([x, w, m]) => ['vinelong.webp', x, 52 - 10 * w / 520, w, w * 311 / 520, m]),
+    ...[[1010, 496], [2472, 558, 1], [4250, 527], [5480, 620], [8250, 620], [9434, 496, 1]].map(([x, w, m]) => ['vineshort.webp', x, 52 - 10 * w / 620, w, w * 161 / 620, m]),
+    ...[[-330, 0], [5010, 0, 1], [8740, 0]].map(([x, , m]) => ['tall.svg', x, 722, 300, 182, m]), ...[[2380, 0, 1], [7300, 0], [9960, 0, 1]].map(([x, , m]) => ['short.svg', x, 772, 240, 132, m])];
   const near = NEAR.map(([src, x, y, w, h, m]) => {
     const e = make('img', 'st-near', '', front); e.alt = ''; e.dataset.src = src; e.width = w; e.height = h; e.style.cssText = `top:${y}px;display:none`; return {el: e, x, w, m: m ? ' scaleX(-1)' : '', on: false}; });
   // the rest of the page is a picture, so only the station is left open to screen readers and the keyboard

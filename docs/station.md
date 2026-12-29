@@ -23,12 +23,13 @@
 
 - **The visitor never has to scroll sideways.** Normal scrolling drives it, with a mouse, trackpad, touch or keyboard.
 - **You see the station name first,** the moment you land.
-- **It looks like the TTC.** Cream wall, big blue lettering, green band, silver train. These colours are deliberately different from the cave.
+- **It looks like the TTC.** Cream wall, big blue lettering, green band, silver train. The wall fades from green at the top to warm cream lower down, so it belongs with Union Station and the cave.
 - **Perspective follows you.** Floor lines are straight in the middle of the screen and lean outwards at the sides. The end of the wall has thickness, and opens or folds as you pass it. Floor lines only show at the train.
 - **The drop follows the same eye-level rule as the stats floor.** You see the underside of the ceiling once it's above you.
-- **Flat, matte and calm, like the stats.** A few well-chosen colours in layers. No outlines, shine or cracks on the bricks. Moss hangs from the very top, and grass is thin and sparse.
+- **Flat, matte and calm, like the stats.** A few well-chosen colours in layers. No outlines, shine or cracks on the bricks.
+- **It reads as one scene, not placed assets.** Plants grow in a few chosen clumps, out of dark ground or from the very top, and the dark areas balance the bright wall. The clumps are [components in Figma](https://www.figma.com/design/1oqMdWhAOGEV5mDF2Is2Kv/Landing?node-id=390-858), so reuse them.
 - **No light from above.** There's only soil and water up there.
-- **Bare dark vines hang closest to the viewer** and move slightly faster than the wall.
+- **Bare dark vines hang closest to the viewer** and move slightly faster than the wall. Their ends stay hidden behind the floor above.
 - **Nothing at the bottom gets cut off** in a short window. The station shrinks to fit the height.
 - **Sponsor logos stay readable.** Boards are cream because most logos are dark. White logos get a dark plate.
 
